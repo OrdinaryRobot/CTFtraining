@@ -307,7 +307,12 @@ def parse_front_matter(text: str) -> dict[str, str] | None:
             return result
         m = re.match(r"^([A-Za-z_][A-Za-z0-9_]*):\s*(.*)$", line)
         if m:
-            result[m.group(1)] = m.group(2).split("  #", 1)[0].strip()
+            value = m.group(2).split("  #", 1)[0].strip()
+            # The session template uses quoted YAML scalars such as split: "train";
+            # normalize matching quotes so enum checks see the actual value.
+            if len(value) >= 2 and value[0] == value[-1] and value[0] in "\"'":
+                value = value[1:-1]
+            result[m.group(1)] = value
         elif line.startswith("  ") or line.startswith("-"):
             continue
         else:
