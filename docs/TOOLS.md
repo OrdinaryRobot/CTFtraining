@@ -1,6 +1,6 @@
 # 工具清单、验证记录与缺口
 
-> 验证基线日期：2026-12-17。原始输出见 [docs/verification/2026-12-17-tool-verification.md](verification/2026-12-17-tool-verification.md)；机器可读清单见 [tools/manifest.json](../tools/manifest.json)。
+> 验证基线日期：2026-12-17。首轮原始输出见 [2026-12-17-tool-verification.md](verification/2026-12-17-tool-verification.md)；bkcrack 加入后的复测见 [2026-12-17-bkcrack-tool-update.md](verification/2026-12-17-bkcrack-tool-update.md)；机器可读清单见 [tools/manifest.json](../tools/manifest.json)。
 > 复现：`. .\tools\env.ps1` 后执行 `powershell -NoProfile -ExecutionPolicy Bypass -File .\scripts\verify-tools.ps1`（或直接运行 `tools\bin\ctf-verify.cmd`）。
 
 ## 1. 环境初查（动手前）
@@ -42,8 +42,9 @@
 |---|---|---|---|---|---|
 | jadx | 1.5.7 | https://github.com/skylot/jadx/releases/download/v1.5.7/jadx-1.5.7.zip | `1755E4242ADE71A077438723689F404079592EC7764A3A0572F98FEF94EBCBF3`（74,766,896 bytes） | `tools/local/jadx/`；`tools\bin\jadx.cmd` | `jadx --version` → `1.5.7` |
 | apktool | 3.0.3 | https://github.com/iBotPeaches/Apktool/releases/download/v3.0.3/apktool_3.0.3.jar | `DBF930B076C6B9BE08D57C449CACEFC3BDD6B71EBD59B3066FC0E1F5B14F9423`（15,478,013 bytes） | `tools/local/apktool/apktool_3.0.3.jar`；`tools\bin\apktool.cmd` | `apktool --version` → `3.0.3` |
+| bkcrack | 1.8.1 | https://github.com/kimci86/bkcrack/releases/download/v1.8.1/bkcrack-1.8.1-win64.zip | `B35BA316170486E827DD41BE2A771DB06C75A309E660EFC87217418149CA498A`（162,738 bytes） | `tools/local/bkcrack/bkcrack-1.8.1-win64/bkcrack.exe`（gitignore；`env.ps1` 加 PATH） | `bkcrack --version` → `bkcrack 1.8.1 - 2025-10-25`；2026-12-17 加入 |
 
-二进制与压缩包被 `.gitignore` 排除；`tools\bootstrap.ps1` 读取 `tools\manifest.json` 中的固定 URL/哈希/大小（哈希亦在脚本内）并校验后重装。首次下载 apktool 中断，已断点续传完成并核对 SHA-256。
+二进制与压缩包被 `.gitignore` 排除；`tools\bootstrap.ps1` 读取 `tools\manifest.json` 中的固定 URL/哈希/大小（哈希亦在脚本内）并校验后重装。首次下载 apktool 中断，已断点续传完成并核对 SHA-256。bkcrack 为 ZipCrypto 已知明文攻击助手（zlib/libpng license），由 bootstrap 自动下载并参与 `verify-tools.ps1` 自检；分析期间曾用 Info-ZIP 3.0 的 `zip.exe`（`tools/local/infozip`，本地未纳入 bootstrap）重现 deflate 候选，最终回放脚本不依赖它。
 
 ### 2.3 直接复用旧工具箱（`网安/`，本地，gitignore）
 
@@ -70,8 +71,8 @@
 
 | 文件 | 作用 |
 |---|---|
-| `tools\bootstrap.ps1` | 幂等重建：找 Python/建 `.venv`、按 `tools\requirements-lock.txt` 安装、下载并 SHA-256 校验 jadx/apktool、创建 legacy/wireshark junction、运行 `tools\verify_core.py` |
-| `tools\env.ps1` | dot-source 后设置 `CTF_ROOT`/`PYTHONUTF8` 并把 `.venv\Scripts`、`tools\bin`、jadx、wireshark 加入当前会话 PATH（不安装任何东西） |
+| `tools\bootstrap.ps1` | 幂等重建：找 Python/建 `.venv`、按 `tools\requirements-lock.txt` 安装、下载并 SHA-256 校验 jadx/apktool/bkcrack、创建 legacy/wireshark junction、运行 `tools\verify_core.py` |
+| `tools\env.ps1` | dot-source 后设置 `CTF_ROOT`/`PYTHONUTF8` 并把 `.venv\Scripts`、`tools\bin`、jadx、wireshark、bkcrack 加入当前会话 PATH（不安装任何东西） |
 | `tools\manifest.json` | 版本、来源 URL、SHA-256、验证结论、已知缺口（机器可读） |
 | `tools\bin\ctf-python.cmd` | 调用仓库 `.venv` 的 Python |
 | `tools\bin\sqlmap.cmd`、`dirsearch.cmd`、`jadx.cmd`、`apktool.cmd`、`tshark.cmd` | 命令包装器（ASCII 路径） |
@@ -83,14 +84,14 @@
 
 ## 3. 本次实际验证结果（摘要）
 
-- `scripts\verify-tools.ps1`（2026-12-17 基线）：**passed=9, failed=0**（退出码 0）。通过项：venv python、python CTF libraries `SUMMARY: 17/17 passed`、sqlmap 1.10.12、dirsearch v0.4.3、tshark 4.4.8、java 17.0.12、jadx 1.5.7、apktool 3.0.3、frida CLI 17.32.1（仅客户端）。`[INFO]` 6 项为仅存在性检查的 GUI 工具。
+- `scripts\verify-tools.ps1`（2026-12-17 基线，加入 bkcrack 后复测）：**passed=10, failed=0**（退出码 0）。通过项：venv python、python CTF libraries `SUMMARY: 17/17 passed`、sqlmap 1.10.12、dirsearch v0.4.3、tshark 4.4.8、java 17.0.12、jadx 1.5.7、apktool 3.0.3、frida CLI 17.32.1（仅客户端）、**bkcrack 1.8.1**。`[INFO]` 6 项为仅存在性检查的 GUI 工具。
 - `tools\verify_core.py`：**17/17 passed**。
 - 各方向核心（实测返回/行为）：
   - Web：sqlmap `1.10.12#pip`；dirsearch `v0.4.3`；requests/httpx/BeautifulSoup/Flask/PyJWT 导入通过。
   - 逆向：capstone 反汇编 `55 48 89 e5 c3` → push/mov/ret；keystone `nop; ret` → `90 c3`；unicorn 模拟 `mov rax,0x42; nop` → `0x42`；pefile/pyelftools 导入通过。
   - Pwn：`from pwn import cyclic`、`cyclic(20)`、`ROP`/`ROPgadget` 导入通过；**不含**本地 Linux 进程调试验证。
   - 密码学：RSA-OAEP 往返、AES-GCM 往返、z3 解 `x*x=49 -> 7`、sympy `factorint(360)`、gmpy2 模逆通过。
-  - 杂项/取证：tshark 4.4.8；scapy `wrpcap/rdpcap` 往返；Pillow 图片读写；OpenCV 灰度转换。
+  - 杂项/取证：tshark 4.4.8；scapy `wrpcap/rdpcap` 往返；Pillow 图片读写；OpenCV 灰度转换；bkcrack 1.8.1（ZipCrypto 已知明文助手，版本自检通过）。
   - 移动：jadx 1.5.7；apktool 3.0.3；frida CLI 17.32.1；androguard 导入通过。
   - 底座：Java 17.0.12、git 2.33.1、Python 3.12.14。
 - 说明：scapy 运行时有 `No libpcap provider available` 警告；离线 pcap 读写已通过，实时嗅探需 Npcap。GUI 工具仅存在性检查；旧工具包来源/许可未经审计，只作本机参考。

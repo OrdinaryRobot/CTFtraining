@@ -83,7 +83,7 @@
 | **逆向** | `capstone 6.0.0a11`、`keystone-engine 0.9.2`、`unicorn 2.1.4`、`pefile`、`pyelftools` | 反汇编/汇编/模拟执行/二进制解析，均通过本地功能测试；旧包另有 IDA Pro 7.0 Portable、ExeinfoPe、UPX 脱壳工具 |
 | **Pwn** | `pwntools 4.15.1`、`ROPgadget 7.7`、`pyelftools`、`capstone` | `cyclic`、ELF/ROP 导入通过；Windows 下可做远程交互，本地 ELF 动态调试需 WSL2/Linux（见缺口） |
 | **密码学** | `pycryptodome 4.8.0`、`z3-solver 5.5.0.0`、`sympy 1.14.0`、`cryptography 51.0.1`、`gmpy2 2.3.2` | RSA-OAEP 往返、Z3 求解、AES-GCM 往返、模逆等测试通过 |
-| **杂项/取证** | `tshark 4.4.8`（旧工具包，版本验证通过）、`scapy 2.8.0`、`Pillow 13.0.0`、`numpy`、`opencv-python-headless`、`gmpy2` | PCAP 读写、图像读写、数值计算测试通过；另配 Wireshark / CyberChef / Stegsolve / 010 Editor（GUI） |
+| **杂项/取证** | `tshark 4.4.8`（旧工具包，版本验证通过）、`scapy 2.8.0`、`Pillow 13.0.0`、`numpy`、`opencv-python-headless`、`gmpy2`、`bkcrack 1.8.1`（ZipCrypto 已知明文） | PCAP 读写、图像读写、数值计算、ZIP 已知明文攻击测试通过；另配 Wireshark / CyberChef / Stegsolve / 010 Editor（GUI） |
 | **移动安全** | `jadx 1.5.7`、`apktool 3.0.3`（下载到 `tools/local`，源码级工具）、`androguard 4.1.4`、`frida 17.32.1`、`frida-tools 14.13.2` | APK 反编译/解包/解析/Frida 客户端；要求系统 Java 17（已具备并验证） |
 | 通用 | Python `3.12.14`（`.venv`）、Git、Java `17.0.12`、PowerShell 5.1 | 环境支撑 |
 
@@ -92,7 +92,7 @@
 - WSL2/Linux 发行版、Docker 本机均不可用，因此本地 ELF 运行、GDB/pwndbg、SageMath、ADB/Android 模拟器未验证；Pwn 本地调试、Sage 相关大数/格密码题需要先按文档安装 WSL2，或改用远程 Linux 主机。
 - Burp Suite / IDA / Wireshark / 010 Editor 等 GUI 工具只确认了文件存在，没有做无头自动化验证。
 
-> 说明：本机 `.venv` 使用当前运行时提供的 Python 3.12 创建；`.venv/`、`tools/local/`、`tools/downloads/` 均不入库。新机器运行 `scripts/bootstrap.ps1`（或按文档手动）即可重建依赖。
+> 说明：本机 `.venv` 使用当前运行时提供的 Python 3.12 创建；`.venv/`、`tools/local/`、`tools/downloads/` 均不入库。新机器运行 `tools\bootstrap.ps1`（或按文档手动）即可重建依赖。
 
 ## 4. 快速开始
 
@@ -114,7 +114,7 @@ powershell -ExecutionPolicy Bypass -File scripts\verify-tools.ps1
 `.\.venv\Scripts\python.exe` 调用 Python 脚本。
 
 `bootstrap.ps1` 会创建/复用 `.venv`、按 `tools/requirements-lock.txt` 安装锁定依赖、下载并校验
-`jadx 1.5.7` 与 `apktool 3.0.3`、为现有旧工具包创建 `tools/local/legacy` 联接并运行自检。
+`jadx 1.5.7`、`apktool 3.0.3` 与 `bkcrack 1.8.1`、为现有旧工具包创建 `tools/local/legacy` 联接并运行自检。
 Python 解释器可用 `-PythonExe` 显式指定；需要 Python 3.12 x64 与 JDK 17。
 
 手动重建（新机器无网/无脚本时）：

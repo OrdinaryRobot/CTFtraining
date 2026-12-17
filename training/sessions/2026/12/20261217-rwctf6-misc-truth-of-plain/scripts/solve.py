@@ -1,12 +1,26 @@
 ﻿#!/usr/bin/env python3
-r"""Reproduce RWCTF 6th "The truth of Plain" from the official archive.
+r"""REPLAY script for RWCTF 6th "The truth of Plain" (not a general solver).
 
-Prereqs (already present on this workspace): .venv with scapy; bkcrack 1.8.1
-in tools/local/bkcrack/ (gitignored). The official attachment is extracted in
-data/raw/ (gitignored) at the default path below.
+What is replayed: the Lightsocks decode S-box in M and the ZipCrypto internal
+keys in ZIP_KEYS were recovered once during analysis and are embedded here.
+This script re-reads the official packet.pcap, derives the ZIP password from
+the decoded /key HTTP response, uses bkcrack with the embedded keys to decrypt
+Secret.zip, and extracts Document/flag. It does NOT redo the substitution
+recovery or the known-plaintext attack from scratch.
 
-Usage:
-    ctf-python training\sessions\2026\12\20261217-rwctf6-misc-truth-of-plain\scripts\solve.py
+Clean-environment reproduction (Windows PowerShell):
+  1. powershell -NoProfile -ExecutionPolicy Bypass -File tools\bootstrap.ps1
+     (installs the pinned .venv packages and downloads/verifies bkcrack 1.8.1)
+  2. Download the official attachment (URL + SHA-256 are in the session record
+     and challenge metadata) to:
+       data/raw/train/misc/rwctf6-2024-misc-truth-of-plain/truth-of-plain.tar.gz
+     then extract it into .../extracted/ so packet.pcap and Secret.zip exist.
+  3. . .\tools\env.ps1
+  4. ctf-python training/sessions/2026/12/20261217-rwctf6-misc-truth-of-plain/scripts/solve.py
+
+Prereqs: scapy in .venv, bkcrack 1.8.1 at
+tools/local/bkcrack/bkcrack-1.8.1-win64/bkcrack.exe (gitignored; bootstrap).
+The official attachments under data/raw/ are local-only and gitignored.
 """
 from __future__ import annotations
 import argparse
@@ -20,6 +34,7 @@ import zipfile
 from collections import defaultdict
 from pathlib import Path
 
+REPLAY_SCRIPT = True  # hard-codes recovered S-box and ZipCrypto keys
 ROOT = Path(__file__).resolve().parents[6]
 WORK = "data/raw/train/misc/rwctf6-2024-misc-truth-of-plain/extracted"
 BKCK = "tools/local/bkcrack/bkcrack-1.8.1-win64/bkcrack.exe"

@@ -108,6 +108,15 @@ if (Test-Path -LiteralPath $frida) {
   else { Add-Fail "frida CLI (mobile)" "version not confirmed; exit=$code tail=" + (($out -split "`r?`n") | Where-Object { $_ } | Select-Object -Last 1) }
 } else { Add-Fail "frida CLI (mobile)" "missing $frida" }
 
+# Misc/forensics/crypto: bkcrack known-plaintext helper
+$bkcrack = Join-Path $root "tools\local\bkcrack\bkcrack-1.8.1-win64\bkcrack.exe"
+if (Test-Path -LiteralPath $bkcrack) {
+  $out = (& $bkcrack --version 2>&1 | Out-String)
+  $code = $LASTEXITCODE
+  if ($code -eq 0 -and $out -match "bkcrack 1\.8\.1") { Add-Pass "misc/forensics bkcrack" "1.8.1 (ZipCrypto known-plaintext helper)" }
+  else { Add-Fail "misc/forensics bkcrack" "version 1.8.1 not confirmed; exit=$code tail=" + (($out -split "`r?`n") | Where-Object { $_ } | Select-Object -Last 1) }
+} else { Add-Fail "misc/forensics bkcrack" "missing $bkcrack ; run tools\bootstrap.ps1" }
+
 # Info only: GUI / legacy tools existence (not headless-verified)
 $optional = @(
   "tools\local\legacy\web\BurpSuite_Pro_V2026.2",

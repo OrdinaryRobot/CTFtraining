@@ -24,6 +24,7 @@ powershell -NoProfile -ExecutionPolicy Bypass -File .\scripts\verify-tools.ps1
 | `apktool <args>` | apktool 3.0.3（Java 17） | `apktool --version` |
 | `tshark <args>` | tshark 4.4.8（离线 pcap） | `tshark -r capture.pcap` |
 | `frida <args>` | frida CLI 17.32.1（客户端） | `frida --version` |
+| `bkcrack <args>` | bkcrack 1.8.1（ZipCrypto 已知明文助手；env.ps1 将其目录加入 PATH） | `bkcrack --version` |
 | `tools\bin\ctf-check.cmd [--strict]` | 仓库检查（追加的便利包装） | `tools\bin\ctf-check.cmd --strict` |
 | `tools\bin\ctf-verify.cmd` | 工具验证（追加的便利包装） | `tools\bin\ctf-verify.cmd` |
 
@@ -36,7 +37,7 @@ powershell -NoProfile -ExecutionPolicy Bypass -File .\tools\bootstrap.ps1
 `bootstrap.ps1`（可用 `-PythonExe <path>` 指定 Python、`-SkipPip` 跳过装包）会：
 1. 若 `.venv` 不存在，寻找 Python ≥3.11 的 64 位解释器并 `python -m venv .venv`；
 2. 安装 `tools\requirements-lock.txt` 中锁定的 Python 包；
-3. 下载固定版本的 jadx/apktool，并按 SHA-256 校验（已缓存且哈希正确时复用）；
+3. 下载固定版本的 jadx、apktool 与 bkcrack，并按 SHA-256 校验（已缓存且哈希正确时复用）；
 4. 为旧工具箱创建 `tools\local\legacy` 和 `tools\local\wireshark` 的本地 junction；
 5. 运行 `tools\verify_core.py`。
 
@@ -53,14 +54,14 @@ powershell -NoProfile -ExecutionPolicy Bypass -File .\tools\bootstrap.ps1
 | `tools/verify_core.py` | ✅ | 17 项 Python 工具本地/内存功能测试（无网络目标） |
 | `tools/bootstrap.ps1`、`tools/env.ps1` | ✅ | 环境重建与当前会话启用 |
 | `tools/bin/*.cmd` | ✅ | ASCII 命令包装器（ctf-python/sqlmap/dirsearch/jadx/apktool/tshark + 便利的 ctf-check/ctf-verify） |
-| `tools/local/` | ❌（gitignore） | 下载的 jadx/apktool、legacy/wireshark junction、旧工具箱实际内容 |
+| `tools/local/` | ❌（gitignore） | 下载的 jadx/apktool/bkcrack、legacy/wireshark junction、旧工具箱实际内容 |
 | `tools/downloads/` | ❌（gitignore） | jadx zip 等下载缓存 |
 | `.venv/`（仓库根） | ❌（gitignore） | Python 虚拟环境 |
 
 ## 4. 当前验证结果与限制
 
-- 2026-12-17 基线（`scripts\verify-tools.ps1`）：**passed=9, failed=0**；`tools/verify_core.py` **17/17 passed**；另有 6 个仅存在性检查的 GUI `[INFO]`。原始输出见 [docs/verification/2026-12-17-tool-verification.md](../docs/verification/2026-12-17-tool-verification.md)。
-- 每个方向已验证的核心工具：Web=sqlmap/dirsearch；逆向=capstone/keystone/unicorn；Pwn=pwntools（导入/cyclic/ROP 导入）；Crypto=pycryptodome/z3/sympy/gmpy2；杂项/取证=tshark/scapy/Pillow；移动=jadx/apktool/frida 客户端/androguard。
+- 2026-12-17 基线（`scripts\verify-tools.ps1`）：**passed=10, failed=0**（加入 bkcrack 后复测）；`tools/verify_core.py` **17/17 passed**；另有 6 个仅存在性检查的 GUI `[INFO]`。原始首轮输出见 [docs/verification/2026-12-17-tool-verification.md](../docs/verification/2026-12-17-tool-verification.md)，升级复测见 [docs/verification/2026-12-17-bkcrack-tool-update.md](../docs/verification/2026-12-17-bkcrack-tool-update.md)。
+- 每个方向已验证的核心工具：Web=sqlmap/dirsearch；逆向=capstone/keystone/unicorn；Pwn=pwntools（导入/cyclic/ROP 导入）；Crypto=pycryptodome/z3/sympy/gmpy2；杂项/取证=tshark/scapy/Pillow/**bkcrack**；移动=jadx/apktool/frida 客户端/androguard。
 - **未验证/本机不可用（原因与手动步骤见 docs/TOOLS.md 第 4 节）**：WSL/GDB/pwndbg 本地 ELF 调试、SageMath/fpylll、Npcap 实时抓包、Android 模拟器/frida-server 动态插桩、IDA/Burp 等 GUI 自动化验证、旧工具箱中部分商业/双用途软件。
 - 不要安装未固定版本/未知来源的包；新增依赖必须重新验证并更新 `requirements*.txt`、`manifest.json` 与验证报告。不要提交 `.venv`、`tools/local`、`tools/downloads`、jadx/apktool 二进制或旧 `网安` 目录。
 

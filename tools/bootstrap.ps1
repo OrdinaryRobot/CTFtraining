@@ -115,6 +115,16 @@ if ($needApk) {
   Get-CheckedFile -Url "https://github.com/iBotPeaches/Apktool/releases/download/v3.0.3/apktool_3.0.3.jar" -Dest $apkJar -Sha256 $apkHash
 }
 
+# ZipCrypto known-plaintext helper (bkcrack 1.8.1 win64) for misc/forensics/crypto tasks.
+$bkcrackExe = Join-Path $root "tools\local\bkcrack\bkcrack-1.8.1-win64\bkcrack.exe"
+if (-not (Test-Path -LiteralPath $bkcrackExe)) {
+  $bkZip = Join-Path $root "tools\downloads\bkcrack-1.8.1-win64.zip"
+  Get-CheckedFile -Url "https://github.com/kimci86/bkcrack/releases/download/v1.8.1/bkcrack-1.8.1-win64.zip" -Dest $bkZip -Sha256 "B35BA316170486E827DD41BE2A771DB06C75A309E660EFC87217418149CA498A"
+  Write-Step "Extracting bkcrack ..."
+  Expand-Archive -LiteralPath $bkZip -DestinationPath (Join-Path $root "tools\local\bkcrack") -Force
+  if (-not (Test-Path -LiteralPath $bkcrackExe)) { throw "bkcrack extraction failed: bkcrack.exe missing" }
+}
+
 # Legacy tool package is local-only (never committed). Link it under an ASCII path for tools.
 $legacySrc = Join-Path $root "网安\可能用到的工具\可能用到的工具"
 $legacyLink = Join-Path $root "tools\local\legacy"
