@@ -15,4 +15,4 @@ else
   echo "pre-commit: Python 3 not found; skipping check-repo.py" >&2
   exit 0
 fi
-"$PY" "$ROOT/工具/scripts/check_repo.py" --strict
+"$PY" "$ROOT/tooling/scripts/check_repo.py" --strict

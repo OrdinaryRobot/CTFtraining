@@ -1,4 +1,4 @@
-﻿#!/usr/bin/env python3
+#!/usr/bin/env python3
 r"""REPLAY script for RWCTF 6th "The truth of Plain" (not a general solver).
 
 What is replayed: the Lightsocks decode S-box in M and the ZipCrypto internal
@@ -9,18 +9,18 @@ Secret.zip, and extracts Document/flag. It does NOT redo the substitution
 recovery or the known-plaintext attack from scratch.
 
 Clean-environment reproduction (Windows PowerShell):
-  1. powershell -NoProfile -ExecutionPolicy Bypass -File tools\bootstrap.ps1
+  1. powershell -NoProfile -ExecutionPolicy Bypass -File tooling\tools\bootstrap.ps1
      (installs the pinned .venv packages and downloads/verifies bkcrack 1.8.1)
   2. Download the official attachment (URL + SHA-256 are in the session record
      and challenge metadata) to:
-       data/raw/train/misc/rwctf6-2024-misc-truth-of-plain/truth-of-plain.tar.gz
+       memory/data/raw/train/misc/rwctf6-2024-misc-truth-of-plain/truth-of-plain.tar.gz
      then extract it into .../extracted/ so packet.pcap and Secret.zip exist.
-  3. . .\tools\env.ps1
-  4. ctf-python training/sessions/2026/12/20261217-rwctf6-misc-truth-of-plain/scripts/solve.py
+  3. . .\tooling\tools\env.ps1
+  4. ctf-python memory/training/sessions/2026/12/20261217-rwctf6-misc-truth-of-plain/scripts/solve.py
 
 Prereqs: scapy in .venv, bkcrack 1.8.1 at
-tools/local/bkcrack/bkcrack-1.8.1-win64/bkcrack.exe (gitignored; bootstrap).
-The official attachments under data/raw/ are local-only and gitignored.
+tooling/tools/local/bkcrack/bkcrack-1.8.1-win64/bkcrack.exe (gitignored; bootstrap).
+The official attachments under memory/data/raw/ are local-only and gitignored.
 """
 from __future__ import annotations
 import argparse
@@ -36,8 +36,8 @@ from pathlib import Path
 
 REPLAY_SCRIPT = True  # hard-codes recovered S-box and ZipCrypto keys
 ROOT = Path(__file__).resolve().parents[7]
-WORK = "记忆/data/raw/train/misc/rwctf6-2024-misc-truth-of-plain/extracted"
-BKCK = "工具/tools/local/bkcrack/bkcrack-1.8.1-win64/bkcrack.exe"
+WORK = "memory/data/raw/train/misc/rwctf6-2024-misc-truth-of-plain/extracted"
+BKCK = "tooling/tools/local/bkcrack/bkcrack-1.8.1-win64/bkcrack.exe"
 ZIP_KEYS = ["368b7c25", "d8b6163f", "d5c85e0b"]
 
 # Lightsocks decode S-box (cipher byte -> plaintext byte), recovered from known HTTP plaintext.
@@ -108,4 +108,3 @@ def main() -> int:
 
 if __name__ == "__main__":
     raise SystemExit(main())
-

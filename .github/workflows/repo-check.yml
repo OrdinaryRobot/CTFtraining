@@ -23,4 +23,4 @@ jobs:
       - name: Workspace validation (strict gate)
         env:
           PYTHONUTF8: "1"
-        run: python 工具/scripts/check_repo.py --strict
+        run: python tooling/scripts/check_repo.py --strict

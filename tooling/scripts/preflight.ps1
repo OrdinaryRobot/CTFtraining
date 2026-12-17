@@ -1,5 +1,5 @@
 # One-shot local preflight: repository checks + real tool verification.
-# Usage: powershell -NoProfile -ExecutionPolicy Bypass -File .\scripts\preflight.ps1
+# Usage: powershell -NoProfile -ExecutionPolicy Bypass -File .\tooling\scripts\preflight.ps1
 $ErrorActionPreference = 'Continue'
 $Root = Split-Path -Parent $PSScriptRoot
 Set-Location -LiteralPath $Root

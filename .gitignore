@@ -1,5 +1,5 @@
 # 分类整理后的根 .gitignore（2026-12-17 生成）
-# 原 .gitignore 原样保留在 工具/项目配置/.gitignore；本文件按其规则映射到新目录。
+# 原 .gitignore 原样保留在 tooling/project-config/.gitignore；本文件按其规则映射到新目录。
 .
 # ---- Python / local runtime ----
 .venv/
@@ -14,20 +14,20 @@ htmlcov/
 node_modules/
 
 # ---- Local tools: binaries, archives, extracted runtimes (never commit) ----
-/工具/tools/local/
-/工具/tools/downloads/
+/tooling/tools/local/
+/tooling/tools/downloads/
 .tools-cache/
 
 # ---- Original local reference material: third-party / huge / dual-use ----
-/参考资料/awesome-ctf/
-/参考资料/ctf-wiki-master/
-/参考资料/DeepSeek-V3/
-/工具/prompt-optimizer/
-/工具/网安/
+/references/awesome-ctf/
+/references/ctf-wiki-master/
+/references/DeepSeek-V3/
+/tooling/prompt-optimizer/
+/tooling/网安/
 
 # ---- Challenge data: keep raw artifacts local only ----
-/记忆/data/raw/
-/记忆/data/quarantine/
+/memory/data/raw/
+/memory/data/quarantine/
 .private/
 *.flag
 
@@ -107,5 +107,5 @@ site/
 
 # ---- Explicitly re-include placeholders that could be swallowed ----
 !.gitkeep
-!/工具/templates/*.md
-!/记忆/data/splits/**/.gitkeep
+!/tooling/templates/*.md
+!/memory/data/splits/**/.gitkeep

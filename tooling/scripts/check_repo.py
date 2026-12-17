@@ -35,17 +35,17 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 
 _LAYOUT = {
-    "docs": "总结经验/docs",
-    "training/README.md": "项目说明/training-README.md",
-    "training/templates": "工具/templates",
-    "training/sessions": "记忆/training/sessions",
-    "training/evaluations": "记忆/training/evaluations",
-    "training/experiences": "总结经验/training/experiences",
-    "training/techniques": "总结经验/training/techniques",
-    "training/failures": "总结经验/training/failures",
-    "data": "记忆/data",
-    "scripts": "工具/scripts",
-    "tools": "工具/tools",
+    "docs": "experience/docs",
+    "training/README.md": "project-docs/training-README.md",
+    "training/templates": "tooling/templates",
+    "training/sessions": "memory/training/sessions",
+    "training/evaluations": "memory/training/evaluations",
+    "training/experiences": "experience/training/experiences",
+    "training/techniques": "experience/training/techniques",
+    "training/failures": "experience/training/failures",
+    "data": "memory/data",
+    "scripts": "tooling/scripts",
+    "tools": "tooling/tools",
 }
 
 
@@ -59,6 +59,7 @@ def repo_path(rel: str) -> Path:
 
 REQUIRED_FILES = [
     "README.md",
+    "project-docs/README.md",
     "AGENT.md",
     "CONTRIBUTING.md",
     "LICENSE",
@@ -111,16 +112,16 @@ SPLITS = ["train", "validation", "test"]
 
 FORBIDDEN_TRACKED_PREFIXES = [
     ".venv/",
-    "工具/tools/local/",
-    "工具/tools/downloads/",
-    "记忆/data/raw/",
-    "记忆/data/quarantine/",
+    "tooling/tools/local/",
+    "tooling/tools/downloads/",
+    "memory/data/raw/",
+    "memory/data/quarantine/",
     ".private/",
     "node_modules/",
-    "参考资料/awesome-ctf/",
-    "参考资料/ctf-wiki-master/",
-    "工具/prompt-optimizer/",
-    "工具/网安/",
+    "references/awesome-ctf/",
+    "references/ctf-wiki-master/",
+    "tooling/prompt-optimizer/",
+    "tooling/网安/",
 ]
 
 LARGE_ERROR_BYTES = 20 * 1024 * 1024
@@ -183,8 +184,9 @@ def collect_candidates(report: Report) -> tuple[list[str], set[str]]:
         return sorted(set(everything)), set(tracked)
     report.warn("not a git repository; scanning working tree with built-in exclusions")
     excluded_top = {
-        ".git", ".venv", "node_modules", "awesome-ctf", "ctf-wiki-master", "DeepSeek-V3",
-        "prompt-optimizer", "网安", "tools/local", "tools/downloads", "data/raw", "data/quarantine", ".private",
+        ".git", ".venv", "node_modules", "tooling/.venv", "tooling/tools/local", "tooling/tools/downloads",
+        "tooling/prompt-optimizer", "tooling/网安", "references/awesome-ctf", "references/ctf-wiki-master",
+        "memory/data/raw", "memory/data/quarantine", ".private",
     }
     found: list[str] = []
     for p in ROOT.rglob("*"):
@@ -226,7 +228,7 @@ def check_required(report: Report) -> None:
     if not (ROOT / ".gitignore").is_file():
         return
     ignore_text = (ROOT / ".gitignore").read_text(encoding="utf-8")
-    for needle in [".venv/", "/工具/tools/local/", "/工具/网安/", "/参考资料/awesome-ctf/", "/记忆/data/raw/", ".private/", "*.key"]:
+    for needle in [".venv/", "/tooling/tools/local/", "/tooling/网安/", "/references/awesome-ctf/", "/memory/data/raw/", ".private/", "*.key"]:
         if needle not in ignore_text:
             report.warn(f".gitignore does not mention expected pattern: {needle}")
 
@@ -377,7 +379,7 @@ def main() -> int:
     check_required(report)
     check_forbidden_tracked(report, tracked)
 
-    self_rel = "工具/scripts/check_repo.py"
+    self_rel = "tooling/scripts/check_repo.py"
     for rel in candidates:
         p = ROOT / rel
         try:

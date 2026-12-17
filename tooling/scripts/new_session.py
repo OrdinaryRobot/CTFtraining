@@ -2,11 +2,11 @@
 """Create a new CTF training session from the controlled template.
 
 Usage (from repository root):
-    ctf-python scripts/new_session.py --platform picoCTF --category web \
+    ctf-python tooling/scripts/new_session.py --platform picoCTF --category web \
         --slug first-web --split train --difficulty D2 --title "My first challenge"
 
 Creates (never overwrites):
-    training/sessions/<YYYY>/<MM>/<YYYYMMDD>-<platform>-<category>-<slug>/
+    memory/training/sessions/<YYYY>/<MM>/<YYYYMMDD>-<platform>-<category>-<slug>/
         record.md
         tool-log.jsonl
         scripts/.gitkeep
@@ -22,7 +22,7 @@ from datetime import datetime
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
-TEMPLATE = ROOT / "工具" / "templates" / "session.md"
+TEMPLATE = ROOT / "tooling" / "templates" / "session.md"
 
 CATEGORIES = ["web", "reverse", "pwn", "crypto", "forensics", "misc", "mobile", "blockchain", "osint"]
 SPLITS = ["train", "validation", "test"]
@@ -73,7 +73,7 @@ def main() -> int:
     now = datetime.now().astimezone().replace(microsecond=0)
     started_at = now.replace(year=d.year, month=d.month, day=d.day).isoformat()
     session_id = f"{d:%Y%m%d}-{platform}-{args.category}-{slug}"
-    session_dir = ROOT / "记忆" / "training" / "sessions" / f"{d:%Y}" / f"{d:%m}" / session_id
+    session_dir = ROOT / "memory" / "training" / "sessions" / f"{d:%Y}" / f"{d:%m}" / session_id
 
     if session_dir.exists():
         fail(f"session directory already exists (never overwrite): {session_dir.relative_to(ROOT)}")
@@ -113,7 +113,7 @@ def main() -> int:
     print(f"Created session: {session_id}")
     print(f"  {session_dir.relative_to(ROOT)}")
     print("Next:")
-    print("  1. Fill training/templates fields in record.md while you work.")
+    print("  1. Fill template fields in record.md while you work.")
     print("  2. Append one JSON object per tool call to tool-log.jsonl.")
     print("  3. After solving: write experience/technique/failure entries and run check_repo.py --strict.")
     return 0
