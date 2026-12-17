@@ -1,0 +1,47 @@
+{
+  "schema_version": 1,
+  "challenge_id": "rwctf6-2024-misc-truth-of-plain",
+  "title": "The truth of Plain",
+  "source": "Real World CTF 6th (official GitHub archive)",
+  "source_url": "https://github.com/chaitin/Real-World-CTF-6th-Challenges/tree/main/The%20truth%20of%20Plain",
+  "event_year": 2024,
+  "category": "misc",
+  "subcategory": "crypto/network-forensics/zip-known-plaintext",
+  "tags": ["rwctf6", "lightsocks", "known-plaintext", "zipcrypto", "bkcrack"],
+  "difficulty": "D2",
+  "difficulty_prior": "Baby",
+  "split": "train",
+  "group_id": "rwctf6-2024",
+  "license": "Official RWCTF archive; reference/study only; no explicit redistribution license",
+  "attachments": [
+    {
+      "name": "truth-of-plain.tar.gz",
+      "sha256": "b618242d351e90d6c9cdd5ef4de22af0117753c1a699f9bfaec42c988e8ea2ae",
+      "size_bytes": 6569,
+      "license": "Official challenge archive; local reference only",
+      "source_url": "https://raw.githubusercontent.com/chaitin/Real-World-CTF-6th-Challenges/main/The%20truth%20of%20Plain/The-truth-of-Plain_7b3fc647885f3723efd0a67418548f05.tar.gz",
+      "local_path": "data/raw/train/misc/rwctf6-2024-misc-truth-of-plain/truth-of-plain.tar.gz"
+    },
+    {
+      "name": "packet.pcap",
+      "sha256": "93201bc228c7b3d3361b0680e269432ad04d1800b76e763f1d07a2e135ac2533",
+      "size_bytes": 7816,
+      "license": "Official challenge archive; local reference only",
+      "source_url": "https://github.com/chaitin/Real-World-CTF-6th-Challenges/tree/main/The%20truth%20of%20Plain",
+      "local_path": "data/raw/train/misc/rwctf6-2024-misc-truth-of-plain/extracted/packet.pcap"
+    },
+    {
+      "name": "Secret.zip",
+      "sha256": "36ccf9e9875057d3253dd79d9bd64e18008a4379977e698d552e72d65150b52f",
+      "size_bytes": 1811,
+      "license": "Official challenge archive; local reference only",
+      "source_url": "https://github.com/chaitin/Real-World-CTF-6th-Challenges/tree/main/The%20truth%20of%20Plain",
+      "local_path": "data/raw/train/misc/rwctf6-2024-misc-truth-of-plain/extracted/Secret.zip"
+    }
+  ],
+  "description_summary": "Lightsocks-obfuscated HTTP capture plus a ZipCrypto-encrypted archive; solve by HTTP known-plaintext recovery, CRC verification, and a ZipCrypto known-plaintext attack.",
+  "split_locked_at": "2026-12-17",
+  "added_by": "lead (DeepSeek Harness agent)",
+  "added_at": "2026-12-17",
+  "notes": "Archived public RWCTF 6th practice challenge, not a current contest. Raw attachments are local-only and gitignored. Solved by session 20261217-rwctf6-misc-truth-of-plain; plaintext flag must not be committed."
+}
