@@ -1,0 +1,1 @@
+List every tool name exactly as declared in your tool definitions (the lowercase identifiers), one per line. No descriptions.
