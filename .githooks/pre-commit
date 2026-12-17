@@ -1,0 +1,18 @@
+#!/bin/sh
+# Refuse commits that fail the repository checks.
+set -eu
+ROOT=$(git rev-parse --show-toplevel)
+cd "$ROOT"
+if [ -x "$ROOT/.venv/Scripts/python.exe" ]; then
+  PY="$ROOT/.venv/Scripts/python.exe"
+elif [ -x "$ROOT/.venv/bin/python" ]; then
+  PY="$ROOT/.venv/bin/python"
+elif command -v python3 >/dev/null 2>&1; then
+  PY=python3
+elif command -v python >/dev/null 2>&1; then
+  PY=python
+else
+  echo "pre-commit: Python 3 not found; skipping check-repo.py" >&2
+  exit 0
+fi
+"$PY" "$ROOT/scripts/check_repo.py" --strict

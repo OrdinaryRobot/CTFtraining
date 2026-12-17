@@ -1,0 +1,26 @@
+name: repo-check
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout (no persisted credentials)
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Set up Python (stdlib only; no third-party dependencies)
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Workspace validation (strict gate)
+        env:
+          PYTHONUTF8: "1"
+        run: python scripts/check_repo.py --strict

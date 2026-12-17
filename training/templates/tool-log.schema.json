@@ -1,0 +1,29 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.invalid/ctf-training/tool-log.schema.json",
+  "title": "CTF training tool-call log line",
+  "description": "Each line of tool-log.jsonl must be a JSON object matching this schema. Redact all secrets and personal data BEFORE writing.",
+  "type": "object",
+  "required": ["ts", "step", "tool", "purpose", "outcome", "hypothesis_id"],
+  "properties": {
+    "ts": {
+      "type": "string",
+      "description": "ISO-8601 timestamp with timezone; UTC Z recommended",
+      "format": "date-time"
+    },
+    "step": {"type": "integer", "minimum": 1, "description": "Monotonic step number within the session"},
+    "tool": {"type": "string", "minLength": 1, "description": "Tool name, e.g. sqlmap, ctf-python, capstone, jadx, manual"},
+    "command": {"type": "string", "description": "Invocation or equivalent description (redacted)"},
+    "purpose": {"type": "string", "minLength": 1, "description": "Why this call was made"},
+    "input_summary": {"type": "string", "description": "Input gist (redacted)"},
+    "output_summary": {"type": "string", "description": "Observed result gist; no secrets or plaintext flags"},
+    "outcome": {"type": "string", "enum": ["success", "no_result", "error", "timeout", "skipped"]},
+    "exit_code": {"type": ["integer", "null"]},
+    "duration_ms": {"type": ["integer", "null"], "minimum": 0},
+    "artifact": {"type": "string", "description": "Relative path under the session directory, if any"},
+    "hypothesis_id": {"type": "string", "description": "H1, H2, ... or NONE for setup-only actions"},
+    "redacted": {"type": "boolean", "default": true},
+    "notes": {"type": "string"}
+  },
+  "additionalProperties": false
+}

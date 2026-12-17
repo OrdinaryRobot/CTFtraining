@@ -1,0 +1,45 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.invalid/ctf-training/challenge.schema.json",
+  "title": "CTF challenge metadata (no binaries, no flag plaintext)",
+  "type": "object",
+  "required": ["schema_version", "challenge_id", "title", "source", "category", "difficulty", "split", "group_id", "license", "source_url"],
+  "properties": {
+    "schema_version": {"const": 1},
+    "challenge_id": {"type": "string", "pattern": "^[a-z0-9]+-[0-9]{4}-[a-z0-9]+-[a-z0-9-]+$"},
+    "title": {"type": "string", "minLength": 1},
+    "source": {"type": "string", "minLength": 1},
+    "source_url": {"type": "string"},
+    "event_year": {"type": ["integer", "null"]},
+    "category": {"enum": ["web", "reverse", "pwn", "crypto", "forensics", "misc", "mobile", "blockchain", "osint"]},
+    "subcategory": {"type": "string", "default": ""},
+    "tags": {"type": "array", "items": {"type": "string"}},
+    "difficulty": {"enum": ["D1", "D2", "D3", "D4", "D5"]},
+    "difficulty_prior": {"type": "string", "default": ""},
+    "split": {"enum": ["train", "validation", "test"]},
+    "group_id": {"type": "string", "minLength": 1, "description": "Leakage group: same event/series/variant must share a split"},
+    "license": {"type": "string", "minLength": 1, "description": "License of the challenge content/source; do not assume it is redistributable"},
+    "attachments": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["name", "sha256"],
+        "properties": {
+          "name": {"type": "string"},
+          "sha256": {"type": "string", "pattern": "^[a-fA-F0-9]{64}$"},
+          "size_bytes": {"type": "integer", "minimum": 0},
+          "license": {"type": "string"},
+          "source_url": {"type": "string"},
+          "local_path": {"type": "string", "description": "Relative path under ignored data/raw/; never commit the file"}
+        },
+        "additionalProperties": false
+      }
+    },
+    "description_summary": {"type": "string", "description": "Own summary only; not a full copyrighted statement"},
+    "split_locked_at": {"type": ["string", "null"]},
+    "added_by": {"type": "string"},
+    "added_at": {"type": "string"},
+    "notes": {"type": "string"}
+  },
+  "additionalProperties": false
+}

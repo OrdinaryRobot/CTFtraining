@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "challenge_id": "<platform>-<year>-<category>-<slug>",
+  "title": "<title>",
+  "source": "<platform / event>",
+  "source_url": "<public URL or empty>",
+  "event_year": null,
+  "category": "web",
+  "subcategory": "",
+  "tags": [],
+  "difficulty": "D1",
+  "difficulty_prior": "",
+  "split": "train",
+  "group_id": "<source-year-event-subcategory>",
+  "license": "unknown-do-not-redistribute-without-check",
+  "attachments": [],
+  "description_summary": "",
+  "split_locked_at": null,
+  "added_by": "",
+  "added_at": "YYYY-MM-DD",
+  "notes": "Metadata only. Never commit attachment binaries or plaintext flags."
+}

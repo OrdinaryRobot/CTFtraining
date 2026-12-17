@@ -1,0 +1,78 @@
+{
+  "schema_version": 1,
+  "verified_on": "2026-12-17",
+  "platform": "Windows x64",
+  "python": "3.12.14",
+  "python_lock": "tools/requirements-lock.txt",
+  "python_direct": "tools/requirements.txt",
+  "venv": ".venv",
+  "downloads": [
+    {
+      "name": "jadx",
+      "version": "1.5.7",
+      "url": "https://github.com/skylot/jadx/releases/download/v1.5.7/jadx-1.5.7.zip",
+      "archive_sha256": "1755E4242ADE71A077438723689F404079592EC7764A3A0572F98FEF94EBCBF3",
+      "install_dir": "tools/local/jadx",
+      "entry": "tools/local/jadx/bin/jadx.bat",
+      "wrapper": "tools/bin/jadx.cmd",
+      "verify": "jadx --version  =>  1.5.7",
+      "requires": "Java 17",
+      "verified": true,
+      "license_note": "Apache-2.0 (see bundled LICENSE/NOTICE)"
+    },
+    {
+      "name": "apktool",
+      "version": "3.0.3",
+      "url": "https://github.com/iBotPeaches/Apktool/releases/download/v3.0.3/apktool_3.0.3.jar",
+      "sha256": "DBF930B076C6B9BE08D57C449CACEFC3BDD6B71EBD59B3066FC0E1F5B14F9423",
+      "install_file": "tools/local/apktool/apktool_3.0.3.jar",
+      "wrapper": "tools/bin/apktool.cmd",
+      "verify": "apktool --version  =>  3.0.3",
+      "requires": "Java 17",
+      "verified": true,
+      "license_note": "Apache-2.0 (see upstream repository)"
+    },
+    {
+      "name": "sqlmap",
+      "version": "1.10.12",
+      "source": "PyPI",
+      "install": "pip install sqlmap==1.10.12 (in .venv)",
+      "entry": ".venv/Scripts/sqlmap.exe",
+      "wrapper": "tools/bin/sqlmap.cmd",
+      "verify": "echo empty stdin | sqlmap --version  =>  1.10.12#pip",
+      "verified": true,
+      "note": "Legacy web/sqlmap-master lacked sqlmap.py, so it was reinstalled from PyPI."
+    }
+  ],
+  "python_package_checks": {
+    "script": "tools/verify_core.py",
+    "result": "17/17 passed",
+    "groups": {
+      "web": ["requests", "httpx", "beautifulsoup4", "flask", "pyjwt", "sqlmap"],
+      "reverse": ["capstone", "keystone-engine", "unicorn", "pefile", "pyelftools"],
+      "pwn": ["pwntools", "ropgadget", "pyelftools", "capstone", "unicorn"],
+      "crypto": ["pycryptodome", "z3-solver", "sympy", "cryptography", "gmpy2"],
+      "forensics_misc": ["scapy", "pillow", "numpy", "opencv-python-headless"],
+      "mobile": ["androguard", "frida", "frida-tools"]
+    }
+  },
+  "external_cli_checks": {
+    "dirsearch": {"version": "0.4.3", "path": "tools/local/legacy/web/dirsearch-master/dirsearch.py", "verified": true},
+    "tshark": {"version": "4.4.8", "path": "tools/local/wireshark/tshark.exe", "verified": true},
+    "frida": {"version": "17.32.1", "path": ".venv/Scripts/frida.exe", "verified": true},
+    "java": {"version": "17.0.12", "path": "system PATH", "verified": true}
+  },
+  "local_only_legacy": {
+    "path": "tools/local/legacy -> 网安/可能用到的工具/可能用到的工具 (junction, ignored)",
+    "note": "Not committed. Only existence-checked GUI tools: BurpSuite_Pro_V2026.2, IDA_Pro_v7.0_Portable, ExeinfoPe, Wireshark GUI, CyberChef, 010 Editor, Stegsolve.",
+    "existence_only": ["BurpSuite_Pro_V2026.2", "IDA_Pro_v7.0_Portable", "ExeinfoPe", "Wireshark GUI", "CyberChef", "010 Editor", "Stegsolve"]
+  },
+  "known_gaps": [
+    {"item": "WSL2/Linux distro", "reason": "not installed; requires admin/reboot", "alternative": "pwntools remote(); Linux VM; manual steps in docs/TOOLS.md"},
+    {"item": "gdb / pwndbg", "reason": "needs Linux/WSL2", "alternative": "offline ELF/ROP scripts; remote debugging"},
+    {"item": "SageMath", "reason": "not installed on Windows", "alternative": "pycryptodome/sympy/gmpy2/z3; install via WSL2 or Docker"},
+    {"item": "Docker", "reason": "not installed", "alternative": "WSL2/Linux VM; manual steps in docs/TOOLS.md"},
+    {"item": "ADB / Android emulator / frida-server", "reason": "not installed/no device", "alternative": "static analysis with jadx/apktool/androguard; dynamic setup steps in docs/TOOLS.md"},
+    {"item": "Comfy GUI tools headless verification", "reason": "GUI only in this environment", "alternative": "existence-checked; verify manually on isolated VM"}
+  ]
+}
