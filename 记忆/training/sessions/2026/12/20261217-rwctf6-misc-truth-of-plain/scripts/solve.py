@@ -35,9 +35,9 @@ from collections import defaultdict
 from pathlib import Path
 
 REPLAY_SCRIPT = True  # hard-codes recovered S-box and ZipCrypto keys
-ROOT = Path(__file__).resolve().parents[6]
-WORK = "data/raw/train/misc/rwctf6-2024-misc-truth-of-plain/extracted"
-BKCK = "tools/local/bkcrack/bkcrack-1.8.1-win64/bkcrack.exe"
+ROOT = Path(__file__).resolve().parents[7]
+WORK = "记忆/data/raw/train/misc/rwctf6-2024-misc-truth-of-plain/extracted"
+BKCK = "工具/tools/local/bkcrack/bkcrack-1.8.1-win64/bkcrack.exe"
 ZIP_KEYS = ["368b7c25", "d8b6163f", "d5c85e0b"]
 
 # Lightsocks decode S-box (cipher byte -> plaintext byte), recovered from known HTTP plaintext.

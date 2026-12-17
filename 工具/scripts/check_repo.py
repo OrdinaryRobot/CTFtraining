@@ -32,7 +32,30 @@ import subprocess
 import sys
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parent.parent
+ROOT = Path(__file__).resolve().parents[2]
+
+_LAYOUT = {
+    "docs": "总结经验/docs",
+    "training/README.md": "项目说明/training-README.md",
+    "training/templates": "工具/templates",
+    "training/sessions": "记忆/training/sessions",
+    "training/evaluations": "记忆/training/evaluations",
+    "training/experiences": "总结经验/training/experiences",
+    "training/techniques": "总结经验/training/techniques",
+    "training/failures": "总结经验/training/failures",
+    "data": "记忆/data",
+    "scripts": "工具/scripts",
+    "tools": "工具/tools",
+}
+
+
+def repo_path(rel: str) -> Path:
+    if rel in _LAYOUT:
+        return ROOT / _LAYOUT[rel]
+    for key in sorted(_LAYOUT, key=len, reverse=True):
+        if rel.startswith(key + "/"):
+            return ROOT / _LAYOUT[key] / rel[len(key) + 1:]
+    return ROOT / rel
 
 REQUIRED_FILES = [
     "README.md",
@@ -88,17 +111,16 @@ SPLITS = ["train", "validation", "test"]
 
 FORBIDDEN_TRACKED_PREFIXES = [
     ".venv/",
-    "tools/local/",
-    "tools/downloads/",
-    "data/raw/",
-    "data/quarantine/",
+    "工具/tools/local/",
+    "工具/tools/downloads/",
+    "记忆/data/raw/",
+    "记忆/data/quarantine/",
     ".private/",
     "node_modules/",
-    "awesome-ctf/",
-    "ctf-wiki-master/",
-    "DeepSeek-V3/",
-    "prompt-optimizer/",
-    "网安/",
+    "参考资料/awesome-ctf/",
+    "参考资料/ctf-wiki-master/",
+    "工具/prompt-optimizer/",
+    "工具/网安/",
 ]
 
 LARGE_ERROR_BYTES = 20 * 1024 * 1024
@@ -191,20 +213,20 @@ def read_text(path: Path) -> str | None:
 
 def check_required(report: Report) -> None:
     for rel in REQUIRED_FILES:
-        p = ROOT / rel
+        p = repo_path(rel)
         if not p.is_file():
             report.error(f"missing required file: {rel}")
         elif p.stat().st_size == 0:
             report.error(f"required file is empty: {rel}")
     for split in SPLITS:
         for cat in CATEGORIES:
-            d = ROOT / "data" / "splits" / split / cat
+            d = repo_path("data") / "splits" / split / cat
             if not d.is_dir():
                 report.error(f"missing split bucket directory: data/splits/{split}/{cat}")
     if not (ROOT / ".gitignore").is_file():
         return
     ignore_text = (ROOT / ".gitignore").read_text(encoding="utf-8")
-    for needle in [".venv/", "tools/local/", "网安/", "awesome-ctf/", "data/raw/", ".private/", "*.key"]:
+    for needle in [".venv/", "/工具/tools/local/", "/工具/网安/", "/参考资料/awesome-ctf/", "/记忆/data/raw/", ".private/", "*.key"]:
         if needle not in ignore_text:
             report.warn(f".gitignore does not mention expected pattern: {needle}")
 
@@ -251,7 +273,7 @@ def validate_data_files(report: Report) -> None:
         "data/index/eval_runs.csv": "evaluation_id,date,scope,split,model,prompt_version,n_total,n_valid,n_solved,solve_rate,median_minutes,tool_selection_accuracy,experience_reuse_rate,report_path",
     }
     for rel, header in expected.items():
-        p = ROOT / rel
+        p = repo_path(rel)
         if not p.is_file():
             continue
         try:
@@ -267,7 +289,7 @@ def validate_data_files(report: Report) -> None:
             report.error(f"invalid CSV {rel}: {type(exc).__name__}")
     # JSON documents must parse
     for rel in ["data/schema/challenge.schema.json", "training/templates/tool-log.schema.json", "tools/manifest.json"]:
-        p = ROOT / rel
+        p = repo_path(rel)
         if p.is_file():
             try:
                 json.loads(p.read_text(encoding="utf-8"))
@@ -321,7 +343,7 @@ def parse_front_matter(text: str) -> dict[str, str] | None:
 
 
 def validate_sessions(report: Report) -> None:
-    base = ROOT / "training" / "sessions"
+    base = repo_path("training/sessions")
     if not base.is_dir():
         return
     for record in sorted(base.rglob("record.md")):
@@ -355,7 +377,7 @@ def main() -> int:
     check_required(report)
     check_forbidden_tracked(report, tracked)
 
-    self_rel = "scripts/check_repo.py"
+    self_rel = "工具/scripts/check_repo.py"
     for rel in candidates:
         p = ROOT / rel
         try:
