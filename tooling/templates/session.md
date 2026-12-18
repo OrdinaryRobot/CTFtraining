@@ -12,6 +12,7 @@ tags: []
 difficulty: "{{DIFFICULTY}}"
 difficulty_prior: ""
 split: "{{SPLIT}}"
+execution_mode: "{{EXECUTION_MODE}}"  # fast（日常默认）| full（高价值题/复赛模拟/正式入库）
 status: draft            # draft | solved | partial | unsolved | abandoned | blocked | invalid
 started_at: "{{STARTED_AT}}"
 ended_at: ""

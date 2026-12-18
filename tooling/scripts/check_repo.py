@@ -91,6 +91,11 @@ REQUIRED_FILES = [
     "scripts/new_session.py",
     "scripts/check_repo.py",
     "scripts/verify-tools.ps1",
+    "scripts/loop_guard.py",
+    "scripts/ai/payload_variants.py",
+    "scripts/ai/multi_turn.py",
+    "scripts/ai/judge_output.py",
+    "scripts/ai/README.md",
     "tools/bootstrap.ps1",
     "tools/env.ps1",
     "tools/verify_core.py",
@@ -363,6 +368,9 @@ def validate_sessions(report: Report) -> None:
             report.error(f"session record missing fields {missing}: {rel}")
         if fm.get("split") not in SPLITS:
             report.error(f"session record has invalid split: {rel}")
+        mode = fm.get("execution_mode")
+        if mode is not None and mode not in {"fast", "full"}:
+            report.error(f"session record has invalid execution_mode: {rel}")
         if fm.get("status") == "solved" and not fm.get("flag_sha256", "").strip('"'):
             report.error(f"solved session lacks flag_sha256: {rel}")
         if not (record.parent / "tool-log.jsonl").is_file():

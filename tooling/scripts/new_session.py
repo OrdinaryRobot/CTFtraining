@@ -3,7 +3,8 @@
 
 Usage (from repository root):
     ctf-python tooling/scripts/new_session.py --platform picoCTF --category web \
-        --slug first-web --split train --difficulty D2 --title "My first challenge"
+        --slug first-web --split train --difficulty D2 --title "My first challenge" \
+        --mode fast
 
 Creates (never overwrites):
     memory/training/sessions/<YYYY>/<MM>/<YYYYMMDD>-<platform>-<category>-<slug>/
@@ -48,6 +49,8 @@ def main() -> int:
     parser.add_argument("--split", required=True, choices=SPLITS)
     parser.add_argument("--difficulty", required=True, choices=DIFFICULTIES)
     parser.add_argument("--title", default="", help="challenge title (defaults to slug)")
+    parser.add_argument("--mode", choices=["fast", "full"], default="fast",
+                        help="execution mode: fast (daily default) or full (high-value/formal)")
     parser.add_argument("--date", default="", help="YYYY-MM-DD (defaults to today local date)")
     parser.add_argument("--source-url", default="", help="optional public challenge URL")
     args = parser.parse_args()
@@ -88,6 +91,7 @@ def main() -> int:
         "{{DIFFICULTY}}": args.difficulty,
         "{{SPLIT}}": args.split,
         "{{DATE}}": d.isoformat(),
+        "{{EXECUTION_MODE}}": args.mode,
         "{{STARTED_AT}}": started_at,
     }
     for key, value in replacements.items():

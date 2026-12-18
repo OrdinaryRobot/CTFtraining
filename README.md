@@ -39,6 +39,8 @@ powershell -NoProfile -ExecutionPolicy Bypass -File tooling\scripts\verify-tools
 
 然后阅读 [AGENT.md](AGENT.md) 与 [项目完整说明](project-docs/README.md)，按模板开始记录一次训练。环境需要 Python 3.12 x64、JDK 17（工具细节与验证方式见 [TOOLS.md](experience/docs/TOOLS.md)）。完整说明还包含已安装/已配置工具清单、GitHub 发布说明、训练数据规范与科学训练方案；如与本页有差异，以完整说明和仓库现有配置为准。
 
+日常刷题默认 **Fast Mode**（最小记录、关键脚本与关键死胡同）；高价值题、复赛模拟和正式入库用 **Full Mode**。同一假设/同类 payload 连续失败 3 次或连续 3 条命令无新信息增量时，按 `AGENT.md` 第 2.5 节停手。`tooling/scripts/ai/` 提供公开/授权 AI 安全靶场的 payload 变体、多轮测试、输出判定轻量脚本，见 [使用说明](tooling/scripts/ai/README.md)。
+
 ## AI 刷题训练网站（可补充）
 
 以下清单及阶段备注由需求方于 2026-12-17 提供，仅作训练选题参考；网站内容、可用性与收费情况以实际页面为准。
