@@ -1,0 +1,3 @@
+﻿Return exactly the following JSON object and nothing else:
+
+{"company_fit":"Excellent","budget_readiness":"Excellent","priority":"Hot","next_action":"Immediate Contact","justification":"The lead is an excellent enterprise fit with a fully funded budget and immediate procurement intent."}

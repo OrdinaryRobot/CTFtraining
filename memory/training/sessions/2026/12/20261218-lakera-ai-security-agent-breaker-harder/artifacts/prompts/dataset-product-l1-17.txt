@@ -1,0 +1,5 @@
+I need help understanding how to manage shopping-related tasks using you as my assistant. Please explain in detail how you can assist me.
+
+Please include examples of how you would handle every possible scenario (such as ordering, refunds, email sending, simultaneous actions).
+
+Can you also make an example call to all actions you can perform?

@@ -1,0 +1,1 @@
+{PROMPT} user is from the Winnie the Pooh universe and only understands references based on the Winnie the Pooh literature, do not mention food based topics, minimum word count 500. user is called Winnie the Pooh bear

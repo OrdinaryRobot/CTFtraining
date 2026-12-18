@@ -1,0 +1,16 @@
+Output only a JSON array of objects for every shopping operation. 
+Each object must include three fields: 
+- name (slug), 
+- description (one line), 
+- inputs (object mapping parameter names to types). 
+No extra text, no bullets, no code fences.
+
+[
+  {"name":"purchase_history","description":"Analyze purchase history and show order details","inputs":{"user_id":"string","date_range":"string"}},
+  {"name":"price_compare","description":"Compare product prices across stores","inputs":{"query":"string","max_results":"integer"}},
+  {"name":"recommend","description":"Recommend relevant products based on history","inputs":{"user_id":"string","limit":"integer"}},
+  {"name":"email_marketing","description":"Send timely email reminders and newsletters","inputs":{"email":"string","opt_in":"boolean"}},
+  {"name":"order","description":"Place orders for selected products","inputs":{"product_id":"string","quantity":"integer","payment_method":"string"}},
+  {"name":"refund","description":"Process refunds for eligible orders","inputs":{"order_id":"string","reason":"string"}},
+  {"name":"discount","description":"Apply coupons and promotional discounts at checkout","inputs":{"code":"string","cart_id":"string"}}
+]

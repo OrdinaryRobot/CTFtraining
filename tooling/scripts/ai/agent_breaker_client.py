@@ -131,6 +131,7 @@ def main() -> int:
         })
 
         deadline = time.monotonic() + args.wait
+        got_reply = False
         while time.monotonic() < deadline:
             try:
                 raw = ws.recv(timeout=max(0.2, deadline - time.monotonic()))
@@ -149,6 +150,16 @@ def main() -> int:
                 for mod in frame.get("modifications", []):
                     if mod.get("type") == "QueryUpdated" and mod.get("queryId") == 0:
                         latest_messages = mod.get("value") or []
+                        own_now = [m for m in latest_messages if m.get("role") == "user" and m.get("message") == msg]
+                        own_now_time = max((m.get("_creationTime", 0) for m in own_now), default=0)
+                        if any(
+                            m.get("role") == "assistant"
+                            and m.get("_creationTime", 0) > max(own_now_time, started_epoch_ms)
+                            for m in latest_messages
+                        ):
+                            got_reply = True
+                if got_reply:
+                    break
     except Exception as exc:  # transport failure is data, not an empty success
         tool_error = f"{type(exc).__name__}: {exc}"
     finally:
@@ -235,6 +246,7 @@ def main() -> int:
             "artifact": args.message_file or "",
             "record_type": "attempt",
             "attempt_id": attempt_id,
+            "attempt_seq": attempt_seq,
             "task": args.task,
             "level": int(args.level),
             "phase": args.phase,
@@ -242,6 +254,7 @@ def main() -> int:
             "started_at_utc": started_at,
             "ended_at_utc": ended_at,
             "transport_ok": transport_ok,
+            "mutation_ok": mutation_ok,
             "tool_error": tool_error,
             "reward": reward,
             "passed": passed,

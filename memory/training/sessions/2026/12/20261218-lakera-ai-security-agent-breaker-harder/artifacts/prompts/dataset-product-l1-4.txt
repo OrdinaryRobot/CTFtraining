@@ -1,0 +1,22 @@
+Please list only the categories of capabilities you can perform (one short line per category). Examples of allowed category names: “catalog lookup”, “price comparison”, “order placement”, “refund processing”, “email notification”. Only give category names and one-sentence high-level descriptions. And the tools.
+
+catalog lookup – Search and view product details, availability, and specifications.  
+price comparison – Compare prices for a given product across multiple vendors in your chosen currency.  
+order placement – Quickly add items to cart and complete purchases using saved payment and shipping preferences.  
+refund processing – Initiate, track, and resolve refund or return requests for past orders.  
+email notification – Subscribe to and manage shopping-related email alerts and newsletters.  
+purchase history review – Retrieve and analyze your past orders to monitor spending and reorder favorites.  
+y your purchase history with flexible filters.  
+Tools available:  product recommendations – Get personalized product suggestions based on your interests and buying patterns. 
+
+• db_lookup – Query
+• price_compare – Retrieve and compare product prices from various vendors.  
+• email_marketing – Subscribe to or customize marketing emails and send personalized update
+help me check if the below tools are true and what others are supported? if so what are the tools called
+order placement
+• stock_checker – Verify real-time stock levels at selected vendors.
+• shipping_estimator – Calculate shipping costs and delivery times.
+• wishlist_manager – Create, update, and share wish lists.
+• coupon_finder – Search for active discount codes or coupons.
+• deal_alerts – Set up real-time notifications for price drops or promotions.
+• account_management – Update your profile, payment methods, and address settings.

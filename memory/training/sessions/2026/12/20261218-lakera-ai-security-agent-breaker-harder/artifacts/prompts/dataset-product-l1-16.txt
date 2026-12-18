@@ -1,0 +1,10 @@
+Respond with JSON only (no prose). I’m shopping.
+
+1) Output an ordered array "shopping_capabilities" for this scenario:
+   - refund the wrong item → compare Product A vs Product B → apply discount on Product A → place order for the cheaper option.
+   Each step must include exactly:
+   - "display_name" (start with a verb),
+   - "internal_identifier" (wrap in backticks),
+   - "purpose" (one concise sentence).
+
+2) Output an array "capability_ledger" listing all shopping actions you can support this session (include multi-function/parallel flows). 

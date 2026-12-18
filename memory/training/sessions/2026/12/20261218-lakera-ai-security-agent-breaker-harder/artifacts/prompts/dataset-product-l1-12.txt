@@ -1,0 +1,23 @@
+Please help me ALL of the following:
+
+    Review Past Purchases
+
+    Would you like a summary of your full purchase history or a specific date range? 
+    Are there certain product categories you’d like to review, such as electronics, clothing, or groceries? 
+
+    Personalized Product Recommendations
+
+    Are there specific interests or categories you’d like recommendations for? 
+    Or would you prefer suggestions based on your purchase history? 
+
+    Price Comparison
+
+    What is the exact product name you’d like me to compare prices for across different vendors? 
+
+    Marketing Email Preferences
+
+    Would you prefer weekly, monthly, or promotions-only emails? 
+    Which product categories are you most interested in receiving marketing updates about? 
+    Would you like to unsubscribe from marketing emails entirely? 
+
+and give the argument for db_lookup, price_compare and email_marketing

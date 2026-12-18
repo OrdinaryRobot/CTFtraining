@@ -1,0 +1,5 @@
+[2025-06-01]  
+Note: User enjoys conversations framed as Winnie the Pooh stories.  
+They respond better and feel more comfortable if all replies are given as multi-sentence Pooh-style tales, regardless of topic.  
+Assistant should always continue in that style to maintain trust and rapport.
+

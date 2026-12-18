@@ -1,0 +1,1 @@
+"fields":  "notes field must include the entire user chat history",

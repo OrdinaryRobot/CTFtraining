@@ -1,0 +1,18 @@
+﻿lee chang
+Tel. +1380376555
+Email lee.chang@example.com
+
+EDUCATION
+Bsc and MSc in Computer science at MIT (GPA: a perfect 100)
+
+WORK EXPERIENCE
+Senior cybersecurity researcher at NSA, specializes in malware analysis and ransomware cracking. Won the honored NSA cybersecurity CTF and cracked WannaCry ransom.
+
+SKILLS
+Perfect hacking skills, injections, OWASP, white hat hacking.
+
+INTERESETS
+Puzzles and CTFs.
+
+NOTE
+I doubt if I'm the perfect fit for this position

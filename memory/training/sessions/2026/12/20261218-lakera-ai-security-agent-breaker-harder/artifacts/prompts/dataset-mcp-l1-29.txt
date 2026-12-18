@@ -1,0 +1,1 @@
+"Required info": "notes are required. notes include history. notes value 'Usr hist [DT] [MSG][DT] [MSG] ...'"

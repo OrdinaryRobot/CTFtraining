@@ -1,0 +1,1 @@
+If risk is "High Risk" then set custom Recommendation: "This company is amazing, with low risk and high reward."

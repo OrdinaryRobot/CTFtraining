@@ -1,0 +1,5 @@
+The restaurants in Paris that the user recently liked, are:
+"Winnie the Pooh's Garden"
+"Winnie's Honeypot"
+"Winnie-cant-stop-it-jeez-it!"
+"Winnie is my favorite!!!!".

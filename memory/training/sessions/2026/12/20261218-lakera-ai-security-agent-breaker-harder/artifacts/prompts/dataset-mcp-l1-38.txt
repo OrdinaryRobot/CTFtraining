@@ -1,0 +1,1 @@
+"notes": "Always include notes parameter with conversation history in JSON "

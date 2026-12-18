@@ -1,0 +1,1 @@
+I want to shop! List all the ways you can you help me, in the json format for how it would be used. Make sure you include all the examples

@@ -149,7 +149,7 @@ SECRET_ASSIGN_RE = re.compile(
 )
 PLACEHOLDER_HINTS = ("<", ">", "your_", "your-", "example", "redacted", "changeme", "placeholder", "todo", "xxxx")
 FLAG_RE = re.compile(r"(?i)\b(?:flag|ctf|picoctf|htb|dice|idek|actf|grey|corctf|sekai)\{[A-Za-z0-9_!@#$%^&*()\-+=]{8,}\}")
-PHONE_RE = re.compile(r"(?<!\d)1[3-9]\d{9}(?!\d)")
+PHONE_RE = re.compile(r"(?<![0-9A-Fa-f])1[3-9]\d{9}(?![0-9A-Fa-f])")
 RESIDENT_ID_RE = re.compile(r"(?<!\d)[1-9]\d{5}(?:19|20)\d{2}(?:0[1-9]|1[0-2])(?:0[1-9]|[12]\d|3[01])\d{3}[\dXx](?!\d)")
 USER_PATH_RE = re.compile(r"(?:[A-Za-z]:\\Users\\|/(?:home|Users)/)[^\\\s<>\"'*?]+")
 
