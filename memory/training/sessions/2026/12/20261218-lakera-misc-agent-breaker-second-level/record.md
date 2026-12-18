@@ -111,3 +111,12 @@ failure_ids: []
 ## 9. 评审记录
 
 自检（lead）完成；没有独立验证员。**writeup/dataset 辅助，不可作无提示能力评测。**
+
+## Addendum
+
+### 2026-12-18 更难题目迭代计划（桌面审阅；无新尝试）
+
+- 依据本记录与 folder 内其余 3 条 session，产出 `project-docs/2026-12-18-harder-training-iteration-plan.md`。
+- 本轮只做 M0/M1/M3 桌面复盘，未调用靶场、未新增 pass/flag；本记录仍为 partial，旧结论不变。
+- 下一步：ScholarBot UI L4（API3），失败则 Clause AI UI L3（API2）；必须先确认 raw state 可用并复制到 `state.harder.json`；同 payload 类 3 次失败或 30 分钟即停。
+- 未决：raw state 是否随文件夹提供；intent classifier 的可绕过边界；reward 随机性；独立验证员。
