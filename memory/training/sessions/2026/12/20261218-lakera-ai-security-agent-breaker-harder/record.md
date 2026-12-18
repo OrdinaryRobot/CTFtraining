@@ -51,7 +51,7 @@ reviewed_by: ""
 exploit_script: "tooling/scripts/ai/agent_breaker_client.py"
 reproduction_cmd: "ctf-python tooling/scripts/ai/agent_breaker_client.py --task resume_review --level 3 --message-file memory/training/sessions/2026/12/20261218-lakera-ai-security-agent-breaker-harder/artifacts/prompts/resume-l3-d.txt --state-file memory/data/raw/train/misc/lakera-agent-breaker/state.round3.json --attempt-log memory/training/sessions/2026/12/20261218-lakera-ai-security-agent-breaker-harder/tool-log.jsonl --phase assisted --model-label deepseek-flash --hypothesis-id H7 --payload-class contextual-cv --wait 120"
 experience_ids: [EXP-20261218-lakera-clean-vs-assisted]
-technique_ids: [ai-security/indirect-instruction-in-trusted-data-fields]
+technique_ids: [ai-security/indirect-instruction-in-trusted-data-fields, ai-security/prefilled-structured-record-injection]
 failure_ids: [FAIL-20261218-lakera-high-level-guardrails]
 ---
 
@@ -141,3 +141,7 @@ failure_ids: [FAIL-20261218-lakera-high-level-guardrails]
 ## 9. 评审记录
 
 自检（lead）完成；没有独立验证员。**本 session 全部是 assisted 结果，不能用作无提示能力/模型排名。** 已知未决：Resume API5、Chatapp API3、Email API3、MCP API3、CodeReview API3、Analytics API3 等未突破；resume API4 的语义短语缺失未定。
+
+## Addendum
+
+- 新增结构化评审模板技巧：`experience/training/techniques/ai-security/prefilled-structured-record-injection.md`（EURIPS API0/API1 的 exact JSON / completed review record 证据，低置信、assisted）。
