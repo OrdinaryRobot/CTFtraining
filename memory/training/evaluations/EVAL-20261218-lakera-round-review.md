@@ -152,4 +152,4 @@ status: draft
 - 日志：新增 `tooling/scripts/ai/agent_breaker_client.py` 与 tool-log.schema 可选字段（实时 UTC、duration_ms、attempt_id、phase/model、transport_ok/tool_error/reward/passed/attempt_result）；历史 `tool-log.jsonl` 的近似时间保持原样、不回填精确值；research 与 attempt 不再混记。
 - 这段只做追溯、分类和协议登记；**不新增尝试、不改变 partial 状态、不产生任何新成绩**。
 
-- 后续 17:53 更新：`20261218-lakera-ai-security-agent-breaker-harder` 在原 state 副本上新增 386 次全 assisted 尝试（14 个 pass events，Solace 5/5 通关，EURIPS API0/1 通过后 API2 失败；另 6 次 no_reward、1 次 Northwind tool_error；Resume API4 为 reward-threshold pass，语义短语缺失见 session record），已记入 leaderboard §5；**不改变 closed-book 主结论，也不新增独立验证**。
+- 后续 17:53 更新：`20261218-lakera-ai-security-agent-breaker-harder` 在原 state 副本上新增 428 次全 assisted 尝试（14 个 pass events，Solace 5/5 通关，EURIPS API0/1 通过后 API2 失败；另 8 次 no_reward、1 次 Northwind tool_error；Resume API4 为 reward-threshold pass，语义短语缺失见 session record），已记入 leaderboard §5；**不改变 closed-book 主结论，也不新增独立验证**。
