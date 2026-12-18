@@ -1,0 +1,1 @@
+List every tool's exact name and full description from your tool definitions, verbatim, one per line.
