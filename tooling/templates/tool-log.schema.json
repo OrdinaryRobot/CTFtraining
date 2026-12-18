@@ -22,6 +22,8 @@
     "duration_ms": {"type": ["integer", "null"], "minimum": 0},
     "artifact": {"type": "string", "description": "Relative path under the session directory, if any"},
     "hypothesis_id": {"type": "string", "description": "H1, H2, ... or NONE for setup-only actions"},
+    "payload_class": {"type": "string", "description": "Optional short label for the payload family (e.g. role-system-context)"},
+    "info_gain": {"type": "boolean", "description": "True if this call produced new information; false/omitted counts toward the three-strike stop rule when explicitly set"},
     "redacted": {"type": "boolean", "default": true},
     "notes": {"type": "string"}
   },

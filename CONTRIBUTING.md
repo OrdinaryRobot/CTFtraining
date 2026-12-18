@@ -1,19 +1,19 @@
 # 贡献指南
 
 欢迎所有人（人类与 AI Agent）提交题目训练记录、复盘经验、方法技巧、工具改进和规范修订。
-开始前请先读 `AGENT.md` 与 `training/README.md`。
+开始前请先读 `AGENT.md` 与 `project-docs/training-README.md`。
 
 ## 1. 可以贡献什么
 
 | 类型 | 位置 | 要求 |
 |---|---|---|
-| 单次训练记录 | `training/sessions/<YYYY>/<MM>/<session_id>/` | `record.md` + `tool-log.jsonl` + 可复现脚本/证据（脱敏） |
-| 经验总结 | `training/experiences/<category>/EXP-YYYYMMDD-<slug>.md` | 必须回链 `session_id`，说明适用/失效条件 |
-| 方法/技巧 | `training/techniques/<category>/<slug>.md` | 有来源、步骤、验证证据、失败边界 |
-| 失败案例 | `training/failures/<category>/FAIL-YYYYMMDD-<slug>.md` | 明确失败分类、根因、下次最小改进 |
-| 题目元数据 | `data/splits/<split>/<category>/<challenge_id>/challenge.json` + `data/index/challenges.csv` | 只提交元数据；附件/原题全文不入库 |
-| 工具/环境 | `tools/`、`scripts/`、`docs/TOOLS.md` | 固定版本与来源；更新锁文件；运行验证 |
-| 规范/模板 | `docs/`、`training/templates/` | 升 `schema_version`，写迁移说明；不静默破坏兼容 |
+| 单次训练记录 | `memory/training/sessions/<YYYY>/<MM>/<session_id>/` | `record.md` + `tool-log.jsonl` + 可复现脚本/证据（脱敏） |
+| 经验总结 | `experience/training/experiences/<category>/EXP-YYYYMMDD-<slug>.md` | 必须回链 `session_id`，说明适用/失效条件 |
+| 方法/技巧 | `experience/training/techniques/<category>/<slug>.md` | 有来源、步骤、验证证据、失败边界 |
+| 失败案例 | `experience/training/failures/<category>/FAIL-YYYYMMDD-<slug>.md` | 明确失败分类、根因、下次最小改进 |
+| 题目元数据 | `memory/data/splits/<split>/<category>/<challenge_id>/challenge.json` + `memory/data/index/challenges.csv` | 只提交元数据；附件/原题全文不入库 |
+| 工具/环境 | `tooling/tools/`、`tooling/scripts/`、`experience/docs/TOOLS.md` | 固定版本与来源；更新锁文件；运行验证 |
+| 规范/模板 | `experience/docs/`、`tooling/templates/` | 升 `schema_version`，写迁移说明；不静默破坏兼容 |
 
 ## 2. 分支、提交与 PR
 
@@ -30,7 +30,7 @@ git switch main
 git pull --ff-only
 git switch -c session/<session_id>
 # 新建/编辑文件，运行检查
-ctf-python scripts\check_repo.py --strict
+ctf-python tooling\scripts\check_repo.py --strict
 git add <明确列出的文件>
 git commit -m "session: add <session_id>"
 git push -u origin session/<session_id>
@@ -58,12 +58,12 @@ git push -u origin session/<session_id>
 
 ## 3. 新增一次训练的最短步骤
 
-1. 确认题目合法来源、`category`、`difficulty`、`split`、`source`；在 `data/index/challenges.csv` 登记或核对；
-2. `ctf-python scripts\new_session.py --platform ... --category ... --slug ... --split ... --difficulty ... --title ...`；
+1. 确认题目合法来源、`category`、`difficulty`、`split`、`source`；在 `memory/data/index/challenges.csv` 登记或核对；
+2. `ctf-python tooling\scripts\new_session.py --platform ... --category ... --slug ... --split ... --difficulty ... --title ...`（默认 `--mode fast`；高价值题/入库用 `--mode full`）；
 3. 按 `record.md` 实时填写；每次关键工具调用后追加 `tool-log.jsonl`；
 4. 完成后写 experience / technique / failure（按需），并回填 `experience_ids`、`technique_ids`；
-5. 保存可复现脚本到 `scripts/`，小体积脱敏证据放 `artifacts/`，大附件留在 `data/raw/`（不入库）；
-6. 跑 `ctf-python scripts\check_repo.py --strict`，开 PR 评审。
+5. 保存可复现脚本到会话目录的 `scripts/`，小体积脱敏证据放 `artifacts/`，大附件留在 `memory/data/raw/`（不入库）；
+6. 跑 `ctf-python tooling\scripts\check_repo.py --strict`；Full Mode 开 PR 评审。
 
 ## 4. 质量门槛（评审员必须检查）
 
@@ -81,7 +81,7 @@ git push -u origin session/<session_id>
 ## 5. 多人/多 Agent 协作规则
 
 - 同一会话同一时间只有一个主解可编辑 `record.md`；验证员写独立 `verify-*.md`/`tool-log-verifier.jsonl`。
-- 共享的聚合文件（`data/index/challenges.csv`、索引、`CHANGELOG.md`）尽量由维护者合并；贡献者只追加自己的行，禁止整表重排造成冲突。
+- 共享的聚合文件（`memory/data/index/challenges.csv`、索引、`CHANGELOG.md`）尽量由维护者合并；贡献者只追加自己的行，禁止整表重排造成冲突。
 - 发现冲突：
   1. 先 `git fetch` 并 rebase 自己的分支；
   2. 文本冲突保留双方变更，尤其不要丢别人的记录；
@@ -94,7 +94,7 @@ git push -u origin session/<session_id>
 
 - 只提交元数据和经过授权的原始内容；不搬运整本 writeup，不复制有版权题库/附件；
 - 引用他人工作注明来源与许可证；本仓库原创内容 MIT，第三方资料遵守其自身许可；
-- 提交前脱敏（见 `docs/GITHUB_RELEASE.md`）。不要放入真实 token/cookie/私钥/个人邮箱/手机号；
+- 提交前脱敏（见 `experience/docs/GITHUB_RELEASE.md`）。不要放入真实 token/cookie/私钥/个人邮箱/手机号；
 - 比赛进行中不得公开未结束赛题答案；仅用于合法的学习、研究与评测。
 
 ## 7. 发现问题

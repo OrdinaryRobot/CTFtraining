@@ -133,10 +133,20 @@ tooling\.venv\Scripts\python.exe -m pip install -r tooling\tools\requirements-lo
 ```powershell
 . .\tooling\tools\env.ps1
 ctf-python tooling\scripts\new_session.py --platform picoCTF --category web `
-  --slug my-first-challenge --split train --difficulty D2 --title "示例题目标题"
+  --slug my-first-challenge --split train --difficulty D2 --title "示例题目标题" --mode fast
 # 按生成目录中的 record.md 模板填写；tool-log.jsonl 每行记录一次工具调用
 ctf-python tooling\scripts\check_repo.py --strict
 ```
+
+默认是日常低保摩擦的 **Fast Mode**；高价值题、复赛模拟或需要正式入库的题用 `--mode full`，并按 `AGENT.md` 第 2.4、11 节补全记录、验证与 PR。
+
+### 4.3 AI 安全轻量工具
+
+- `tooling/scripts/ai/payload_variants.py`：离线生成可复现的 payload 候选变体（JSONL）。
+- `tooling/scripts/ai/multi_turn.py`：按 scenario 驱动多轮对话测试，输出 transcript JSONL。
+- `tooling/scripts/ai/judge_output.py`：按 regex 与 reward 阈值做确定性输出判定。
+- `tooling/scripts/loop_guard.py`：读取 `tool-log.jsonl`，同一假设/同一 payload 连续失败 3 次或连续 3 条 `info_gain: false` 时强制返回停手码 3（`AGENT.md` 第 2.5 节）。
+- 使用示例、adapter 协议与自测命令见 [tooling/scripts/ai/README.md](../tooling/scripts/ai/README.md)。这些脚本只用于公开或明确授权的 AI 安全靶场，不内置目标、凭据或网络请求。
 
 新 Agent 或协作者请先阅读 [AGENT.md](../AGENT.md)、[training-README.md](training-README.md) 和
 [TRAINING_SYSTEM.md](../experience/docs/TRAINING_SYSTEM.md)，再开始做题。
