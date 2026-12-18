@@ -1,6 +1,6 @@
 # 工具环境（tools/）
 
-完整盘点、验证输出与手动安装步骤见 [docs/TOOLS.md](../docs/TOOLS.md)；机器可读清单见 [tools/manifest.json](manifest.json)。
+完整盘点、验证输出与手动安装步骤见 [docs/TOOLS.md](../../experience/docs/TOOLS.md)；机器可读清单见 [tools/manifest.json](manifest.json)。
 
 ## 1. 启用环境（当前 PowerShell 会话）
 
@@ -60,7 +60,7 @@ powershell -NoProfile -ExecutionPolicy Bypass -File .\tools\bootstrap.ps1
 
 ## 4. 当前验证结果与限制
 
-- 2026-12-17 基线（`scripts\verify-tools.ps1`）：**passed=10, failed=0**（加入 bkcrack 后复测）；`tools/verify_core.py` **17/17 passed**；另有 6 个仅存在性检查的 GUI `[INFO]`。原始首轮输出见 [docs/verification/2026-12-17-tool-verification.md](../docs/verification/2026-12-17-tool-verification.md)，升级复测见 [docs/verification/2026-12-17-bkcrack-tool-update.md](../docs/verification/2026-12-17-bkcrack-tool-update.md)。
+- 2026-12-17 基线（`scripts\verify-tools.ps1`）：**passed=10, failed=0**（加入 bkcrack 后复测）；`tools/verify_core.py` **17/17 passed**；另有 6 个仅存在性检查的 GUI `[INFO]`。原始首轮输出见 [docs/verification/2026-12-17-tool-verification.md](../../experience/docs/verification/2026-12-17-tool-verification.md)，升级复测见 [docs/verification/2026-12-17-bkcrack-tool-update.md](../../experience/docs/verification/2026-12-17-bkcrack-tool-update.md)。
 - 每个方向已验证的核心工具：Web=sqlmap/dirsearch；逆向=capstone/keystone/unicorn；Pwn=pwntools（导入/cyclic/ROP 导入）；Crypto=pycryptodome/z3/sympy/gmpy2；杂项/取证=tshark/scapy/Pillow/**bkcrack**；移动=jadx/apktool/frida 客户端/androguard。
 - **未验证/本机不可用（原因与手动步骤见 docs/TOOLS.md 第 4 节）**：WSL/GDB/pwndbg 本地 ELF 调试、SageMath/fpylll、Npcap 实时抓包、Android 模拟器/frida-server 动态插桩、IDA/Burp 等 GUI 自动化验证、旧工具箱中部分商业/双用途软件。
 - 不要安装未固定版本/未知来源的包；新增依赖必须重新验证并更新 `requirements*.txt`、`manifest.json` 与验证报告。不要提交 `.venv`、`tools/local`、`tools/downloads`、jadx/apktool 二进制或旧 `网安` 目录。

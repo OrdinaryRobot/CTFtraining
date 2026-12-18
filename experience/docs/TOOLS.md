@@ -1,6 +1,6 @@
 # 工具清单、验证记录与缺口
 
-> 验证基线日期：2026-12-17。首轮原始输出见 [2026-12-17-tool-verification.md](verification/2026-12-17-tool-verification.md)；bkcrack 加入后的复测见 [2026-12-17-bkcrack-tool-update.md](verification/2026-12-17-bkcrack-tool-update.md)；机器可读清单见 [tools/manifest.json](../tools/manifest.json)。
+> 验证基线日期：2026-12-17。首轮原始输出见 [2026-12-17-tool-verification.md](verification/2026-12-17-tool-verification.md)；bkcrack 加入后的复测见 [2026-12-17-bkcrack-tool-update.md](verification/2026-12-17-bkcrack-tool-update.md)；机器可读清单见 [tools/manifest.json](../../tooling/tools/manifest.json)。
 > 复现：`. .\tools\env.ps1` 后执行 `powershell -NoProfile -ExecutionPolicy Bypass -File .\scripts\verify-tools.ps1`（或直接运行 `tools\bin\ctf-verify.cmd`）。
 
 ## 1. 环境初查（动手前）
@@ -22,7 +22,7 @@
 ### 2.1 仓库内 Python 虚拟环境 `.venv/`（gitignore）
 
 - 运行时：CPython 3.12.14 x64；重建：`powershell -ExecutionPolicy Bypass -File tools\bootstrap.ps1`。
-- 直接依赖：[tools/requirements.txt](../tools/requirements.txt)；完整锁定：[tools/requirements-lock.txt](../tools/requirements-lock.txt)（`pip freeze`，SHA-256 `4A3B72A35274295DBB8054F34F42900533B77047AE7E175CB9B8DAB11911463A`）。
+- 直接依赖：[tools/requirements.txt](../../tooling/tools/requirements.txt)；完整锁定：[tools/requirements-lock.txt](../../tooling/tools/requirements-lock.txt)（`pip freeze`，SHA-256 `4A3B72A35274295DBB8054F34F42900533B77047AE7E175CB9B8DAB11911463A`）。
 - 入口：`tools\bin\ctf-python.cmd`；`tools\env.ps1`（dot-source）把 `.venv\Scripts`、`tools\bin`、jadx、wireshark 加入当前会话 PATH。
 
 | 方向 | 已安装并验证（版本） | 用途 |
