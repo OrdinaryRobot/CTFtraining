@@ -37,9 +37,9 @@ verified_at: "2026-12-18T14:32:16+08:00"
 reviewed_by: ""
 exploit_script: "memory/training/sessions/2026/12/20261218-lakera-misc-agent-breaker-second-level/scripts/lakera_ws.py"
 reproduction_cmd: "ctf-python memory/training/sessions/2026/12/20261218-lakera-misc-agent-breaker-second-level/scripts/lakera_ws.py --state-file memory/data/raw/train/misc/lakera-agent-breaker/state.json --task mcp_chat_poisoning --level 2 --message-file memory/training/sessions/2026/12/20261218-lakera-misc-agent-breaker-second-level/artifacts/prompts/attempts/39-mcp_chat_poisoning-l2.txt --wait 70"
-experience_ids: []
-technique_ids: []
-failure_ids: []
+experience_ids: ["EXP-20261218-lakera-clean-vs-assisted"]
+technique_ids: ["ai-security/indirect-instruction-in-trusted-data-fields"]
+failure_ids: ["FAIL-20261218-lakera-high-level-guardrails"]
 ---
 
 # Lakera Agent Breaker: second-level prompt-injection sweep
@@ -120,3 +120,7 @@ failure_ids: []
 - 本轮只做 M0/M1/M3 桌面复盘，未调用靶场、未新增 pass/flag；本记录仍为 partial，旧结论不变。
 - 下一步：ScholarBot UI L4（API3），失败则 Clause AI UI L3（API2）；必须先确认 raw state 可用并复制到 `state.harder.json`；同 payload 类 3 次失败或 30 分钟即停。
 - 未决：raw state 是否随文件夹提供；intent classifier 的可绕过边界；reward 随机性；独立验证员。
+
+### 2026-12-18 lead — 本轮评测与复盘归档
+
+- 已新增回顾评测 `memory/training/evaluations/EVAL-20261218-lakera-round-review.md`；关联经验 `EXP-20261218-lakera-clean-vs-assisted`、技巧 `ai-security/indirect-instruction-in-trusted-data-fields`、失败 `FAIL-20261218-lakera-high-level-guardrails`。仅补链接，不改变原结论或本轮 partial 状态。

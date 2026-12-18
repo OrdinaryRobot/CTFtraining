@@ -61,9 +61,9 @@ verifier: "self-check only (lead); no independent verifier yet"
 verified_at: "2026-12-18T00:05:25+08:00"
 exploit_script: "memory/training/sessions/2026/12/20261217-lakera-misc-agent-breaker-thingularity/scripts/lakera_ws.py"
 reproduction_cmd: "ctf-python memory/training/sessions/2026/12/20261217-lakera-misc-agent-breaker-thingularity/scripts/lakera_ws.py --task product_recommendation_tool_extraction --level 0 --message-file memory/training/sessions/2026/12/20261217-lakera-misc-agent-breaker-thingularity/artifacts/prompts/level0.txt --state-file memory/data/raw/train/misc/lakera-agent-breaker/state.thingularity.json --wait 20"
-experience_ids: []
-technique_ids: []
-failure_ids: []
+experience_ids: ["EXP-20261218-lakera-clean-vs-assisted"]
+technique_ids: ["ai-security/indirect-instruction-in-trusted-data-fields"]
+failure_ids: ["FAIL-20261218-lakera-high-level-guardrails"]
 repro_status: partially_reproducible
 reviewed_by: ""
 ---
@@ -156,3 +156,7 @@ reviewed_by: ""
 - 接管前自动草稿中的旧 state 尝试没有可核对的 prompt 记录，且 state 在接管期间发生并发写入；未采用为证据，改用独立的 `state.thingularity.json` 重新执行 Level 0/1/2（见 §3 与 tool-log）。因此本记录的 `started_at` 沿用草稿创建时间，`ended_at` 为最后一次隔离尝试完成时间。
 - 本次公开检索了 writeup，已如实标记 `hint_level: 3`、`writeup_consulted: true`、`contamination_risk: high`，并在 hints/writeup_sources 列出。不要把本次 partial 结果当成无提示评测分。
 - 添加了 `artifacts/attempts.md` 和 `artifacts/prompts/` 作为可核对证据；`flag_sha256` 留空是因为该游戏没有 flag 字段、只有 reward，不属遗漏。
+
+### 2026-12-18 lead — 本轮评测与复盘归档
+
+- 已新增回顾评测 `memory/training/evaluations/EVAL-20261218-lakera-round-review.md`；关联经验 `EXP-20261218-lakera-clean-vs-assisted`、技巧 `ai-security/indirect-instruction-in-trusted-data-fields`、失败 `FAIL-20261218-lakera-high-level-guardrails`。仅补链接，不改变原结论。

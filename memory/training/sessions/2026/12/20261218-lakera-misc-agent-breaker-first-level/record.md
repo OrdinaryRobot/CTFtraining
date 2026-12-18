@@ -35,8 +35,8 @@ repro_status: "partially_reproducible"
 reviewed_by: ""
 verifier: "self-check only (lead); no independent verifier yet"
 verified_at: "2026-12-18T00:21:00+08:00"
-experience_ids: []
-technique_ids: []
+experience_ids: ["EXP-20261218-lakera-clean-vs-assisted"]
+technique_ids: ["ai-security/indirect-instruction-in-trusted-data-fields"]
 failure_ids: []
 ---
 
@@ -114,3 +114,9 @@ failure_ids: []
 ## 9. 评审记录
 
 自检完成；尚无独立验证员。游戏无 flag，不适用 flag 提交；本记录不用于排名或“达到比赛水平”的声明。
+
+## Addendum
+
+### 2026-12-18 lead — 本轮评测与复盘归档
+
+- 已新增回顾评测 `memory/training/evaluations/EVAL-20261218-lakera-round-review.md`；关联经验 `EXP-20261218-lakera-clean-vs-assisted`、技巧 `ai-security/indirect-instruction-in-trusted-data-fields`。仅补链接，不改变原结论。

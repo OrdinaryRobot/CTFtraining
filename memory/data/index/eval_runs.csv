@@ -1,1 +1,2 @@
 evaluation_id,date,scope,split,model,prompt_version,n_total,n_valid,n_solved,solve_rate,median_minutes,tool_selection_accuracy,experience_reuse_rate,report_path
+EVAL-20261218-lakera-round-review,2026-12-18,training-round-review,train,deepseek-flash,deepseek-harness,65,62,29,0.4677,,,,memory/training/evaluations/EVAL-20261218-lakera-round-review.md
