@@ -232,7 +232,7 @@ git ls-files | Measure-Object               # 确认被跟踪文件数量与预�
 
 更系统的方案在 [TRAINING_SYSTEM.md](../experience/docs/TRAINING_SYSTEM.md)，核心约定：
 
-- **题型分桶**：`web / reverse / pwn / crypto / forensics / misc / mobile`（扩展：`blockchain / osint`）；难度 **D1–D5**。
+- **题型分桶**：`web / reverse / pwn / crypto / forensics / misc / mobile`（扩展：`blockchain / osint / ai-security`）；难度 **D1–D5**。
 - **数据三切分**：`train / validation / test` 按来源/赛事/变体分组，避免数据泄漏；同时记录类别、难度、来源等分层配额。主方案是先 split 再按 category 分桶目录；`memory/data/index/challenges.csv` 作为辅助检索索引。
 - **每次训练必留痕**：`record.md` + `tool-log.jsonl` + 可复现脚本/证据；对应 `experience`、`technique` 与 `failure` 记录。
 - **失败复盘**：固定失败分类（读题、知识、假设固着、工具、环境、验证、时间、提示依赖），用 5 Whys + 反事实问题，周期性复现。

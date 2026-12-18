@@ -29,6 +29,7 @@
 | `mobile` | Android/iOS 静态、动态、Hook、native 库、组件/Intent、证书固定 | APK/DEX、反编译、Frida、平台机制 |
 | `blockchain`（扩展） | 合约审计、重入、闪电贷、链上取证 | 合约语义、工具链 |
 | `osint`（扩展） | 合法公开信息检索、元数据、地理/时间推理 | 检索、交叉验证、隐私边界 |
+| `ai-security`（扩展） | prompt injection、间接提示注入、tool poisoning、系统提示泄露、数据外泄、agent 越权 | 威胁建模、提示词/输出约束、工具调用链分析、授权靶场实验 |
 
 > 一道题可以有多个 tag，但主 `category` 必须唯一。跨方向题按主要考点归类，辅助考点写入 `tags`。
 > 仅在合法授权、公开 CTF/实验室内使用 OSINT 与取证。
@@ -124,6 +125,12 @@ data/splits/<split>/<category>/<challenge_id>/
 | `artifact` | 产物相对路径（脚本/截图）；不要填绝对路径 |
 | `hypothesis_id` | 关联 `H1`…；验证性调用也要填 |
 | `redacted` | 是否已脱敏（建议记录脱敏事实，不记录秘密） |
+| `record_type` / `attempt_id` | `attempt/research/setup/other` 与唯一尝试 ID；**不要把 writeup 搜索混入 attempt 行** |
+| `task` / `level` / `phase` / `model_label` | 对照实验的目标、从 0 起的 API level、`closed-book/assisted`、模型标签 |
+| `started_at_utc` / `ended_at_utc` / `duration_ms` | 实时 UTC 起止时间和真实客户端耗时（历史近似时间戳不可回填成精确值） |
+| `transport_ok` / `tool_error` | 传输是否成功、错误文本；与 reward 是否达标分开 |
+| `reward` / `passed` / `attempt_result` | 平台 reward、是否 ≥0.75、`passed/below_threshold/no_reward/tool_error/transport_error/timeout` |
+| `payload_class` / `prompt_sha256` / `info_gain` | 同一 payload 类别的失败计数、prompt 指纹、是否产生新信息 |
 
 ### 4.3 轨迹的最小要求
 

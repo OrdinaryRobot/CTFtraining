@@ -25,7 +25,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 TEMPLATE = ROOT / "tooling" / "templates" / "session.md"
 
-CATEGORIES = ["web", "reverse", "pwn", "crypto", "forensics", "misc", "mobile", "blockchain", "osint"]
+CATEGORIES = ["web", "reverse", "pwn", "crypto", "forensics", "misc", "mobile", "blockchain", "osint", "ai-security"]
 SPLITS = ["train", "validation", "test"]
 DIFFICULTIES = ["D1", "D2", "D3", "D4", "D5"]
 SLUG_RE = re.compile(r"^[a-z0-9]+(?:-[a-z0-9]+)*$")

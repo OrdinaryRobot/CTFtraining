@@ -18,7 +18,7 @@ data/
 └── quarantine/               # 不可信文件隔离区（忽略，不入库）
 ```
 
-- `category` ∈ `web / reverse / pwn / crypto / forensics / misc / mobile / blockchain / osint`；
+- `category` ∈ `web / reverse / pwn / crypto / forensics / misc / mobile / blockchain / osint / ai-security`；
 - `split` ∈ `train / validation / test`；
 - `challenge_id = <platform>-<year>-<category>-<slug>`，全小写 ASCII/数字/连字符；
 - 临时需要“按题型”“按难度”的视图时，从 `index/challenges.csv` 过滤生成，不维护多份手改副本。

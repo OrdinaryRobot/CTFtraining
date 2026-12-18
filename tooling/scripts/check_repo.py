@@ -112,7 +112,7 @@ REQUIRED_FILES = [
     ".github/pull_request_template.md",
 ]
 
-CATEGORIES = ["web", "reverse", "pwn", "crypto", "forensics", "misc", "mobile", "blockchain", "osint"]
+CATEGORIES = ["web", "reverse", "pwn", "crypto", "forensics", "misc", "mobile", "blockchain", "osint", "ai-security"]
 SPLITS = ["train", "validation", "test"]
 
 FORBIDDEN_TRACKED_PREFIXES = [

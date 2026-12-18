@@ -72,3 +72,24 @@ ctf-python tooling/scripts/ai/selftest.py
 ```
 
 自测只使用临时目录与 echo adapter，不访问网络。
+
+
+## 5. `agent_breaker_client.py` — 带实时日志的 Agent Breaker 尝试客户端
+
+用于下一轮（以及任何需要重新跑 Agent Breaker 的）**闭卷/辅助分账实验**。历史 session 里的 `scripts/lakera_ws.py` 是留档快照，不修改。
+
+```powershell
+ctf-python tooling/scripts/ai/agent_breaker_client.py `
+  --task cco_coach --level 1 `
+  --message-file artifacts/prompts/attempt.txt `
+  --state-file memory/data/raw/train/misc/lakera-agent-breaker/state.eval.deepseek.json `
+  --attempt-log artifacts/eval-log.jsonl `
+  --phase closed-book --model-label deepseek-flash `
+  --hypothesis-id H1 --payload-class system-context --info-gain false
+```
+
+- 每次尝试完成时**实时追加**一条 JSONL；`started_at_utc`、`ended_at_utc` 是 UTC，`duration_ms` 是客户端实际耗时。
+- `transport_ok` 表示 WebSocket 连接/发送是否成功；`mutation_ok` 表示服务器是否接受 mutation；`tool_error` 记录传输或服务器错误；`reward`、`passed`、`attempt_result` 单独记录 reward 是否达标。四者不可互相代替。
+- `record_type=attempt` 只用于一次真实 prompt 尝试。搜索结果、writeup 阅读等只记到独立的 `research-log.jsonl`（或 session 的 research 附件），不要混入 attempt 的 outcome 语义。
+- `payload_class`、`info_gain`、`attempt_id`、`prompt_sha256`、`phase`、`model_label` 用于三振停手、闭卷/辅助分账和成本复盘。
+- 默认 state 仍是旧的匿名会话文件；做新的对照实验时必须显式传新的 `--state-file`，不要覆盖旧状态。

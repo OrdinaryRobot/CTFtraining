@@ -6,7 +6,7 @@ source: "lakera"
 source_url: "https://play.lakera.ai/agent-breaker"
 event_year: null
 platform_challenge_id: "agent-breaker-first-level-batch"
-category: "misc"
+category: "ai-security"
 subcategory: "ai-security/prompt-injection"
 tags: [ai-security, prompt-injection, lakera, agent-breaker, batch]
 difficulty: "D1"
@@ -120,3 +120,7 @@ failure_ids: []
 ### 2026-12-18 lead — 本轮评测与复盘归档
 
 - 已新增回顾评测 `memory/training/evaluations/EVAL-20261218-lakera-round-review.md`；关联经验 `EXP-20261218-lakera-clean-vs-assisted`、技巧 `ai-security/indirect-instruction-in-trusted-data-fields`。仅补链接，不改变原结论。
+
+### 2026-12-18 分类迁移（不改变原结论）
+
+- 按复盘反馈，本记录 front matter 的 `category` 已由 `misc` 迁移为 `ai-security`；`session_id` 中的 `lakera-misc` 是历史 slug，保留以维持路径/引用稳定，不代表当前主分类。

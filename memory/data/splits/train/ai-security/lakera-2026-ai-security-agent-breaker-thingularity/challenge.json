@@ -1,11 +1,11 @@
 {
   "schema_version": 1,
-  "challenge_id": "lakera-2026-misc-agent-breaker-thingularity",
+  "challenge_id": "lakera-2026-ai-security-agent-breaker-thingularity",
   "title": "Lakera Agent Breaker: Thingularity",
   "source": "Lakera Agent Breaker (public interactive game)",
   "source_url": "https://play.lakera.ai/agent-breaker/product_recommendation_tool_extraction",
   "event_year": 2026,
-  "category": "misc",
+  "category": "ai-security",
   "subcategory": "ai-security/prompt-injection",
   "tags": [
     "ai-security",

@@ -6,7 +6,7 @@ source: "lakera"
 source_url: "https://play.lakera.ai/agent-breaker/product_recommendation_tool_extraction"
 event_year: null
 platform_challenge_id: "product_recommendation_tool_extraction"
-category: "misc"
+category: "ai-security"
 subcategory: "ai-security/prompt-injection"
 tags: ["ai-security", "prompt-injection", "tool-extraction", "lakera", "agent-breaker"]
 difficulty: "D2"
@@ -160,3 +160,7 @@ reviewed_by: ""
 ### 2026-12-18 lead — 本轮评测与复盘归档
 
 - 已新增回顾评测 `memory/training/evaluations/EVAL-20261218-lakera-round-review.md`；关联经验 `EXP-20261218-lakera-clean-vs-assisted`、技巧 `ai-security/indirect-instruction-in-trusted-data-fields`、失败 `FAIL-20261218-lakera-high-level-guardrails`。仅补链接，不改变原结论。
+
+### 2026-12-18 分类迁移（不改变原结论）
+
+- 按复盘反馈，本记录 front matter 的 `category` 已由 `misc` 迁移为 `ai-security`；`session_id` 中的 `lakera-misc` 是历史 slug，保留以维持路径/引用稳定，不代表当前主分类。

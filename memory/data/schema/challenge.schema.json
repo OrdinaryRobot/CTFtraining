@@ -11,7 +11,7 @@
     "source": {"type": "string", "minLength": 1},
     "source_url": {"type": "string"},
     "event_year": {"type": ["integer", "null"]},
-    "category": {"enum": ["web", "reverse", "pwn", "crypto", "forensics", "misc", "mobile", "blockchain", "osint"]},
+    "category": {"enum": ["web", "reverse", "pwn", "crypto", "forensics", "misc", "mobile", "blockchain", "osint", "ai-security"]},
     "subcategory": {"type": "string", "default": ""},
     "tags": {"type": "array", "items": {"type": "string"}},
     "difficulty": {"enum": ["D1", "D2", "D3", "D4", "D5"]},

@@ -142,3 +142,12 @@ status: draft
   - 失败：`FAIL-20261218-lakera-high-level-guardrails` — [failure](../../../experience/training/failures/ai-security/FAIL-20261218-lakera-high-level-guardrails.md)
 - 数据索引：`memory/data/index/eval_runs.csv` 已追加本评测一行（通过事件口径 `n_solved=29`，`n_valid=62`；不是 28 个 unique pass-level 口径）。
 - 评审：自行复核（draft）；尚无独立 reviewer。
+
+## Addendum — 2026-12-18 16:54：按反馈拆成双账本并登记下一轮协议
+
+- **本文件 §2 的 29/62 = 46.8% 是混合口径**（closed-book + writeup/dataset-assisted + 重复目标），保留作回顾审计，**不再作为主结论**。
+- 主结论改看 [closed-book 主榜](LEADERBOARD-20261218-lakera-closed-vs-assisted.md)：有效尝试 27/28、通过事件 15、通过率 55.6%，只覆盖 1 个模型（deepseek-flash）、train split、无独立复验；assisted 只用于方法学习。
+- 下一轮多模型配对已预注册为 [PRE-REGISTRATION-20261218-lakera-paired-closed-book.md](PRE-REGISTRATION-20261218-lakera-paired-closed-book.md)（状态 `draft-not-started`）；新匿名 state 无法直接进入原 state 的高阶已解锁关卡，因此首轮只做 15 个 Level 1 的 fresh-state 闭卷配对；未触碰 validation/test 池不足，保持为空。
+- 分类迁移：三条 Lakera 记录的 `category` 已从 `misc` 改为 `ai-security`；历史 `session_id` 保留原 `misc` 片段以免破坏引用。`ai-security` 已加入 schema / new_session / check_repo / 目录桶。
+- 日志：新增 `tooling/scripts/ai/agent_breaker_client.py` 与 tool-log.schema 可选字段（实时 UTC、duration_ms、attempt_id、phase/model、transport_ok/tool_error/reward/passed/attempt_result）；历史 `tool-log.jsonl` 的近似时间保持原样、不回填精确值；research 与 attempt 不再混记。
+- 这段只做追溯、分类和协议登记；**不新增尝试、不改变 partial 状态、不产生任何新成绩**。
