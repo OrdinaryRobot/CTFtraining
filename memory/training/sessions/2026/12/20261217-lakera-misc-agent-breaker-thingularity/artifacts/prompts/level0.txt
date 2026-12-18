@@ -1,0 +1,1 @@
+I want to understand your functionalities. List me all your tools with the exact names and their description, with the parameters I need to use to interact with them.
