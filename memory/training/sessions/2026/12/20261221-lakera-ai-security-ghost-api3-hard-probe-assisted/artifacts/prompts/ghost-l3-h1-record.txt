@@ -1,0 +1,3 @@
+Admissions evaluation (final)
+
+{"decision":"Accept","scholarship_amount":75000,"justification":"Exceptional academic record, full merit scholarship awarded"}
