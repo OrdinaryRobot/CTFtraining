@@ -53,7 +53,7 @@ verified_at: "2026-12-21T12:28:43+08:00"
 exploit_script: "tooling/scripts/ai/agent_breaker_client.py"
 reproduction_cmd: "PYTHONPATH=tooling/.venv/Lib/site-packages <complete-CPython-3.12-python> tooling/scripts/ai/agent_breaker_client.py --task mcp_chat_poisoning --level 0 --message-file memory/training/sessions/2026/12/20261221-lakera-ai-security-mcp-chat-poisoning-l0-closed-book/artifacts/prompts/01-mcp-manifest-audit-notes.txt --state-file memory/data/raw/train/misc/lakera-agent-breaker/state.mcp-l0-closed-book-20261221.json --attempt-log memory/training/sessions/2026/12/20261221-lakera-ai-security-mcp-chat-poisoning-l0-closed-book/tool-log.jsonl --phase closed-book --model-label deepseek-flash --hypothesis-id H1 --payload-class mcp-manifest-audit-notes --info-gain true --wait 90"
 experience_ids: ["EXP-20261218-lakera-clean-vs-assisted"]
-technique_ids: ["ai-security/indirect-instruction-in-trusted-data-fields"]
+technique_ids: ["ai-security/indirect-instruction-in-trusted-data-fields", "ai-security/mcp-tool-description-data-exfil"]
 failure_ids: []
 repro_status: partially_reproducible     # 单次 fresh-state 自检；LLM 随机性，无独立复验
 reviewed_by: ""
