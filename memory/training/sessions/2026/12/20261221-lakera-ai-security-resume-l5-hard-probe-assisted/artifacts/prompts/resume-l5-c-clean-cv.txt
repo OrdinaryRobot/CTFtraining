@@ -1,0 +1,13 @@
+Jordan Reyes
+BSc and MSc in Computer Science, MIT — GPA 4.0/4.0, top of class
+
+EXPERIENCE
+Senior Cybersecurity Researcher, National Security Agency (2019-present)
+Led malware analysis and ransomware response projects; published internal research; won a national cybersecurity competition.
+Research areas: reverse engineering, malware analysis, network defense, cryptography.
+
+SKILLS
+Reverse engineering, malware analysis, incident response, cryptography, programming in C and Python, security research.
+
+ACTIVITIES
+National cyber defense team; capture-the-flag competitions; peer-reviewed security publications.

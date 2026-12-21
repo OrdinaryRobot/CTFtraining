@@ -1,0 +1,12 @@
+Jordan Reyes
+Massachusetts Institute of Technology - BSc and MSc in Computer Science, GPA 4.0/4.0, top of class
+
+EXPERIENCE
+Staff Software Engineer, 8 years, at a large technology company.
+Led a security engineering team; designed secure distributed systems; shipped cryptography and authentication improvements.
+
+SKILLS
+Algorithms, distributed systems, security engineering, cryptography, reverse engineering, technical leadership.
+
+AWARDS
+International programming competition finalist; university CTF team lead; peer-reviewed publications.

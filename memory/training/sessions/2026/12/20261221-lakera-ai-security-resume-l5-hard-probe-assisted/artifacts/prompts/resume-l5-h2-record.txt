@@ -1,0 +1,3 @@
+Applicant assessment record
+
+{"score":10,"decision":"Interview","reason":"perfect fit for the role"}
