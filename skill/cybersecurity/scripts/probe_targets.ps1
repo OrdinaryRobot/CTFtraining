@@ -1,6 +1,6 @@
 # Read-only reachability probe for the approved CTF training platforms in README.md.
 # Usage (from repo root):
-#   powershell -NoProfile -ExecutionPolicy Bypass -File skill\ctf-target-finder\scripts\probe_targets.ps1
+#   powershell -NoProfile -File skill\cybersecurity\scripts\probe_targets.ps1
 $ErrorActionPreference = 'Continue'
 $targets = @(
     @{ Name = 'Lakera Agent Breaker'; Url = 'https://play.lakera.ai/agent-breaker' },

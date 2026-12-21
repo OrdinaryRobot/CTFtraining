@@ -7,9 +7,9 @@ Config is read from .private/remote-lab.env (override with CTF_LAB_ENV_FILE):
     CTF_LAB_SKILL_MIRROR=/srv/ctf-collab/skill
 
 Usage:
-    python skill/team-sync/scripts/sync_skills.py status
-    python skill/team-sync/scripts/sync_skills.py pull
-    python skill/team-sync/scripts/sync_skills.py push -m "docs(skill): ..."
+    python skill/cybersecurity/scripts/sync_skills.py status
+    python skill/cybersecurity/scripts/sync_skills.py pull
+    python skill/cybersecurity/scripts/sync_skills.py push -m "docs(skill): ..."
 """
 from __future__ import annotations
 

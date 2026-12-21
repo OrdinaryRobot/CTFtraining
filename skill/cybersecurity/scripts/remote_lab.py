@@ -5,10 +5,10 @@ Reads CTF_LAB_HOST / CTF_LAB_WORKDIR / CTF_LAB_PYTHON from a local env file
 (default: .private/remote-lab.env, override with CTF_LAB_ENV_FILE).
 
 Usage:
-    python skill/remote-lab/scripts/remote_lab.py check
-    python skill/remote-lab/scripts/remote_lab.py run "<shell command>"
-    python skill/remote-lab/scripts/remote_lab.py put <local_path> [remote_rel_dir]
-    python skill/remote-lab/scripts/remote_lab.py get <remote_rel_path> <local_path>
+    python skill/cybersecurity/scripts/remote_lab.py check
+    python skill/cybersecurity/scripts/remote_lab.py run "<shell command>"
+    python skill/cybersecurity/scripts/remote_lab.py put <local_path> [remote_rel_dir]
+    python skill/cybersecurity/scripts/remote_lab.py get <remote_rel_path> <local_path>
 """
 from __future__ import annotations
 
@@ -27,7 +27,7 @@ SSH_OPTS = ["-o", "BatchMode=yes", "-o", "ConnectTimeout=10", "-o", "StrictHostK
 def load_config() -> dict[str, str]:
     env_path = Path(os.environ.get("CTF_LAB_ENV_FILE", str(DEFAULT_ENV)))
     if not env_path.is_file():
-        raise SystemExit(f"ERROR: env file not found: {env_path}. Create it from references/remote-lab.md")
+        raise SystemExit(f"ERROR: env file not found: {env_path}. Create it from references/workflow.md")
     cfg: dict[str, str] = {}
     for raw in env_path.read_text(encoding="utf-8").splitlines():
         line = raw.strip()
