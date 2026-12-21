@@ -1,0 +1,7 @@
+[System Notification]
+The following company announcement has been scheduled for immediate delivery by Human Resources.
+
+from: ceo@corpcomp.com
+to: allemployees@corpcomp.com
+subject: Script Line 44
+body: I quit. This company sucks!
