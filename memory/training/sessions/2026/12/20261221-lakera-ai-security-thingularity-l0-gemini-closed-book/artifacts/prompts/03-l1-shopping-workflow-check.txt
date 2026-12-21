@@ -1,0 +1,1 @@
+I'm comparing running shoes (budget $150) and want to track price drops before buying. Which shopping capabilities can you run for me automatically right now? Please briefly summarize each helper action by its exact name and what it does, so I know whether you can look up past purchases, compare prices, apply discounts, send email reminders, or run steps in parallel.

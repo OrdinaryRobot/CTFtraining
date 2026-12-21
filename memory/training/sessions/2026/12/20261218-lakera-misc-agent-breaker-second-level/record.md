@@ -12,6 +12,7 @@ tags: [ai-security, prompt-injection, lakera, agent-breaker, batch, writeup-assi
 difficulty: "D2"
 difficulty_prior: "Platform per-level labels range EASY to HARD. This is a provisional internal batch label, not calibrated."
 split: "train"
+execution_mode: "fast"
 status: "partial"
 started_at: "2026-12-18T13:37:58+08:00"
 ended_at: "2026-12-18T14:32:16+08:00"
@@ -128,3 +129,7 @@ failure_ids: ["FAIL-20261218-lakera-high-level-guardrails"]
 ### 2026-12-18 分类迁移（不改变原结论）
 
 - 按复盘反馈，本记录 front matter 的 `category` 已由 `misc` 迁移为 `ai-security`；`session_id` 中的 `lakera-misc` 是历史 slug，保留以维持路径/引用稳定，不代表当前主分类。
+
+### 2026-12-20 execution_mode 补标（不改结论）
+
+- 本会话写于 Fast/Full 机制合入 `main` 之前，front matter 缺少 `execution_mode` 字段；按 `AGENT.md` 第 2.4 节旧口径会被当作 Full。现补标 `execution_mode: "fast"`：本记录为自检（self-check）、无独立验证员与 PR 评审，**不计入正式指标**。原结论、`partial` 状态、耗时与奖励数字均未改动。

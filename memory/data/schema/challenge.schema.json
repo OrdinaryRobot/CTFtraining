@@ -30,7 +30,7 @@
           "size_bytes": {"type": "integer", "minimum": 0},
           "license": {"type": "string"},
           "source_url": {"type": "string"},
-          "local_path": {"type": "string", "description": "Relative path under ignored data/raw/; never commit the file"}
+          "local_path": {"type": "string", "description": "Relative path under ignored memory/data/raw/; never commit the file"}
         },
         "additionalProperties": false
       }

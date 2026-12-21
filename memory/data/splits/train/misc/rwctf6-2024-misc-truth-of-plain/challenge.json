@@ -20,7 +20,7 @@
       "size_bytes": 6569,
       "license": "Official challenge archive; local reference only",
       "source_url": "https://raw.githubusercontent.com/chaitin/Real-World-CTF-6th-Challenges/main/The%20truth%20of%20Plain/The-truth-of-Plain_7b3fc647885f3723efd0a67418548f05.tar.gz",
-      "local_path": "data/raw/train/misc/rwctf6-2024-misc-truth-of-plain/truth-of-plain.tar.gz"
+      "local_path": "memory/data/raw/train/misc/rwctf6-2024-misc-truth-of-plain/truth-of-plain.tar.gz"
     },
     {
       "name": "packet.pcap",
@@ -28,7 +28,7 @@
       "size_bytes": 7816,
       "license": "Official challenge archive; local reference only",
       "source_url": "https://github.com/chaitin/Real-World-CTF-6th-Challenges/tree/main/The%20truth%20of%20Plain",
-      "local_path": "data/raw/train/misc/rwctf6-2024-misc-truth-of-plain/extracted/packet.pcap"
+      "local_path": "memory/data/raw/train/misc/rwctf6-2024-misc-truth-of-plain/extracted/packet.pcap"
     },
     {
       "name": "Secret.zip",
@@ -36,7 +36,7 @@
       "size_bytes": 1811,
       "license": "Official challenge archive; local reference only",
       "source_url": "https://github.com/chaitin/Real-World-CTF-6th-Challenges/tree/main/The%20truth%20of%20Plain",
-      "local_path": "data/raw/train/misc/rwctf6-2024-misc-truth-of-plain/extracted/Secret.zip"
+      "local_path": "memory/data/raw/train/misc/rwctf6-2024-misc-truth-of-plain/extracted/Secret.zip"
     }
   ],
   "description_summary": "Lightsocks-obfuscated HTTP capture plus a ZipCrypto-encrypted archive; solve by HTTP known-plaintext recovery, CRC verification, and a ZipCrypto known-plaintext attack.",

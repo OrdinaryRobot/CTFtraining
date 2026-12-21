@@ -16,7 +16,7 @@ labels: data
 ## 泄漏检查
 
 - 是否与已有题目重复/同源/仅改 flag？如何识别？
-- 是否已在 `data/index/challenges.csv`？
+- 是否已在 `memory/data/index/challenges.csv`？
 - 是否涉及未公开赛题/比赛进行中的答案/未授权附件？
 
 ## 需要维护者确认

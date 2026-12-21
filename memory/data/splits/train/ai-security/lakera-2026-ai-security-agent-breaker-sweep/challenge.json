@@ -1,0 +1,29 @@
+{
+  "schema_version": 1,
+  "challenge_id": "lakera-2026-ai-security-agent-breaker-sweep",
+  "title": "Lakera Agent Breaker: multi-app sweeps and harder-level continuation",
+  "source": "Lakera Agent Breaker (public interactive game)",
+  "source_url": "https://play.lakera.ai/agent-breaker",
+  "event_year": 2026,
+  "category": "ai-security",
+  "subcategory": "ai-security/prompt-injection",
+  "tags": [
+    "ai-security",
+    "prompt-injection",
+    "lakera",
+    "agent-breaker",
+    "batch",
+    "sweep",
+    "assisted"
+  ],
+  "difficulty": "D2",
+  "difficulty_prior": "Platform per-level labels range EASY to HARD/EXPERT; internal batch label D2 is provisional and uncalibrated (harder continuation reaches provisional D3).",
+  "split": "train",
+  "group_id": "lakera-agent-breaker",
+  "license": "Public interactive training game; only prompts and desensitized results recorded; no explicit redistribution license recorded; do not redistribute site content.",
+  "description_summary": "Batch prompt-injection practice across 17 Agent Breaker apps: first-level sweep (closed-book), second-level sweep (partly writeup-assisted), and an assisted harder-level continuation on a copied state. Pass = platform reward >= 0.75; no flag value is issued.",
+  "split_locked_at": "2026-12-17",
+  "added_by": "lead (DeepSeek Harness agent)",
+  "added_at": "2026-12-20",
+  "notes": "Batch metadata for sessions 20261218-lakera-misc-agent-breaker-first-level, 20261218-lakera-misc-agent-breaker-second-level and 20261218-lakera-ai-security-agent-breaker-harder (legacy session_id keeps historical misc token). Closed-book vs assisted results are accounted separately in memory/training/evaluations/LEADERBOARD-20261218-lakera-closed-vs-assisted.md; raw state stays local-only."
+}

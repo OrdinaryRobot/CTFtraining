@@ -1,6 +1,6 @@
 # 数据规范
 
-本目录管理题目元数据与 split。**不在 Git 中保存题目附件、原题全文、作者 writeup 或 flag 明文。**
+本目录（仓库内路径 `memory/data/`）管理题目元数据与 split。**不在 Git 中保存题目附件、原题全文、作者 writeup 或 flag 明文。** 下文目录树以本目录为根（如 `data/raw/` 即 `memory/data/raw/`）。
 
 ## 1. 主方案：先 split，再按题型分桶
 
@@ -44,7 +44,7 @@ data/
 `description_summary`（自己写的摘要，非原题全文）、`added_by`、`added_at`、`split_locked_at`、`notes`。
 
 **禁止**在元数据中存明文 flag、真实凭据或他人个人数据。附件只在 `raw/` 本地保存，文件名+哈希记入
-`attachments`；推送前确认没有 `data/raw/` 进入 Git。
+`attachments`；推送前确认没有 `memory/data/raw/` 进入 Git。
 
 ## 4. 索引文件
 
@@ -55,7 +55,7 @@ data/
   `evaluation_id,date,scope,split,model,prompt_version,n_total,n_valid,n_solved,solve_rate,median_minutes,tool_selection_accuracy,experience_reuse_rate,report_path`。
 
 新增题目时：先用模板创建 `challenge.json` 并放入对应 `split/category`，再向 `challenges.csv` 追加一行；
-运行 `ctf-python scripts\check_repo.py --strict`。
+运行 `ctf-python tooling\scripts\check_repo.py --strict`。
 
 ## 5. raw / quarantine 安全规则
 

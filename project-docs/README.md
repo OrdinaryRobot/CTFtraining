@@ -53,7 +53,8 @@
 │       └── raw/、quarantine/      # 本地题目附件/隔离区（gitignore）
 ├── project-docs/
 │   ├── README.md                 # 本文件：完整说明
-│   └── training-README.md        # 训练记录体系的使用说明
+│   ├── training-README.md        # 训练记录体系的使用说明
+│   └── github-newbie-guide.md    # GitHub 仓库萌新使用指南（原 docx 转 Markdown）
 ├── references/
 │   ├── awesome-ctf/              # 第三方 CTF 资源导航（gitignore）
 │   └── ctf-wiki-master/          # 第三方 CTF Wiki（gitignore）

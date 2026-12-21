@@ -1,6 +1,6 @@
 # 失败案例库
 
-按 `<category>/<slug>.md` 归档，命名 `FAIL-YYYYMMDD-<slug>.md`，从 `training/templates/failure.md` 创建。
+按 `<category>/<slug>.md` 归档，命名 `FAIL-YYYYMMDD-<slug>.md`，从 `tooling/templates/failure.md` 创建。
 
 - 失败分类枚举：`F-READ`、`F-KNOW`、`F-HYP`、`F-TOOL`、`F-ENV`、`F-VERIFY`、`F-TIME`、`F-HINT`、`F-REPRO`；
 - 写事实、证据、5 Whys、反事实与一条最小改进行动；

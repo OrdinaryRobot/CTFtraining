@@ -8,7 +8,7 @@
 | 项目 | GitHub/工程约束 | 本仓库做法 |
 |---|---|---|
 | 单文件大小 | 硬上限 100 MB，>50 MB 警告 | 阻断 >20 MB，警告 >5 MB；建议全仓库 <50 MB |
-| 仓库体积 | 应保持轻量，不应把二进制/依赖塞进 Git | `.venv`、`tools/local`、`tools/downloads`、原始资料/网安包、测试附件全部忽略 |
+| 仓库体积 | 应保持轻量，不应把二进制/依赖塞进 Git | `tooling/.venv`、`tooling/tools/local`、`tooling/tools/downloads`、原始资料/网安包、测试附件全部忽略 |
 | 敏感信息 | 公开仓库不可撤回历史中的秘密 | 提交前扫描；误提交必须轮换凭据并清理 Git 历史 |
 | 许可证 | 无许可证默认保留全部权利，不利于协作 | 原创内容 MIT；第三方内容不入库，遵守其原许可 |
 | 社区规范 | 遵守 GitHub Terms / Acceptable Use / Community Guidelines；禁止恶意代码、骚扰、垃圾信息、隐私泄露 | 仅合法授权的 CTF/靶场；禁止真实攻击、凭据窃取、恶意样本 |
@@ -20,7 +20,7 @@
 - [x] 训练记录/经验/技巧/失败/评测模板与数据规范落地；
 - [x] 工具清单、锁文件、下载哈希、验证结果与缺口文档化；
 - [x] `.gitignore` 忽略本地重资产与敏感文件；
-- [x] `scripts/check_repo.py --strict` 作为发布阻断器；
+- [x] `tooling/scripts/check_repo.py --strict` 作为发布阻断器；
 - [x] 已初始化本地 Git 仓库并做基线提交（如已执行；以 `git status` 为准）；
 - [ ] 配置 GitHub 远端仓库与分支保护（由维护者完成，**尚未推送**）；
 - [ ] 在 GitHub Actions 上确认 CI 通过（推送后由平台执行）。
@@ -42,38 +42,38 @@
 在仓库根目录、已激活环境后运行：
 
 ```powershell
-. .\tools\env.ps1
+. .\tooling\tools\env.ps1
 
 # 1) 环境与工具自检（换机/升级后必须；平时可每周）
-ctf-python tools\verify_core.py
-powershell -ExecutionPolicy Bypass -File scripts\verify-tools.ps1
+ctf-python tooling\tools\verify_core.py
+powershell -ExecutionPolicy Bypass -File tooling\scripts\verify-tools.ps1
 
 # 2) 仓库结构与敏感内容的强制门禁（必须通过）
-ctf-python scripts\check_repo.py --strict
+ctf-python tooling\scripts\check_repo.py --strict
 
 # 3) 查看将要发布什么
 git status --short
 git diff --stat
 git diff --cached --stat
 git ls-files | Measure-Object -Line
-git ls-files | Select-String -Pattern '^(.venv|tools/local|tools/downloads|data/raw|data/quarantine|网安|awesome-ctf|ctf-wiki-master|DeepSeek-V3|prompt-optimizer)/'
+git ls-files | Select-String -Pattern '^(\.venv|tooling/tools/local|tooling/tools/downloads|memory/data/raw|memory/data/quarantine|tooling/网安|references/awesome-ctf|references/ctf-wiki-master|tooling/prompt-optimizer)/'
 # 上一行应无输出；若有输出，说明本地资源被跟踪，必须移除并清理历史。
 
 # 4) 检查忽略规则是否生效（示例）
-git check-ignore -v .venv tools\local tools\downloads 网安 awesome-ctf ctf-wiki-master DeepSeek-V3 prompt-optimizer data\raw
+git check-ignore -v .venv tooling\tools\local tooling\tools\downloads tooling\网安 references\awesome-ctf references\ctf-wiki-master tooling\prompt-optimizer memory\data\raw
 ```
 
-`check_repo.py` 的规则（详见 `scripts/check_repo.py` 头部说明）：
+`check_repo.py` 的规则（详见 `tooling/scripts/check_repo.py` 头部说明）：
 
 - 必需路径/模板/文档存在；
 - Git 跟踪文件中无被禁止的大目录；
 - 文件大小 >20 MB 为错误、>5 MB 为警告；
 - 扫描私钥、云/平台 token、疑似密码赋值、疑似明文 flag、中国手机号/身份证号、本机用户绝对路径；
 - 检查冲突标记（`<<<<<<<`/`>>>>>>>`）与 JSONL 合法 JSON；
-- 检查 `.venv`/`tools/local` 等未跟踪，但检查工作区待提交候选文件。
+- 检查 `tooling/.venv`/`tooling/tools/local` 等未跟踪，但检查工作区待提交候选文件。
 
 > CI 在 GitHub Actions 上使用 Python 标准库运行同一脚本（无第三方依赖），命令：
-> `python3 scripts/check_repo.py --strict`（见 `.github/workflows/repo-check.yml`）。
+> `python3 tooling/scripts/check_repo.py --strict`（见 `.github/workflows/repo-check.yml`）。
 
 ## 4. 隐私 / 敏感信息清理清单
 
@@ -92,7 +92,7 @@ git check-ignore -v .venv tools\local tools\downloads 网安 awesome-ctf ctf-wik
 
 - 日志/命令把秘密替换为 `<REDACTED>` 后再写入 `tool-log.jsonl`；
 - 截图裁剪/打码账号、主机名、路径、IP、token；不提交原始内存/PCAP/数据库；
-- 题目附件放 `data/raw/...`（已忽略）并在元数据中记录来源、许可、SHA-256；
+- 题目附件放 `memory/data/raw/...`（已忽略）并在元数据中记录来源、许可、SHA-256；
 - 不提交明文 flag；如需证明，用 `flag_sha256`（小写 hex SHA-256）与 checker/平台验证摘要；
 - 使用 `git grep -n -I -E` 辅助人工复核（示例：搜索 `token`、`secret`、`flag` 等关键词并按上下文判断）。
 
@@ -106,10 +106,10 @@ git check-ignore -v .venv tools\local tools\downloads 网安 awesome-ctf ctf-wik
 
 ## 5. 大文件与依赖审查
 
-- 不提交：`.venv/`、`node_modules/`、`tools/local/`、`tools/downloads/`、`data/raw/`、`data/quarantine/`、`.private/`、
-  旧资料五目录（`awesome-ctf/`、`ctf-wiki-master/`、`DeepSeek-V3/`、`prompt-optimizer/`、`网安/`）及常见二进制；
-- 工具可复现：版本锁定在 `tools/requirements-lock.txt`；下载 URL + SHA-256 在 `tools/manifest.json` 与
-  `docs/TOOLS.md`；不使用未固定版本的 `latest`；
+- 不提交：`tooling/.venv/`、`node_modules/`、`tooling/tools/local/`、`tooling/tools/downloads/`、`memory/data/raw/`、`memory/data/quarantine/`、`.private/`、
+  旧资料与第三方目录（`references/awesome-ctf/`、`references/ctf-wiki-master/`、`tooling/prompt-optimizer/`、`tooling/网安/`）及常见二进制；
+- 工具可复现：版本锁定在 `tooling/tools/requirements-lock.txt`；下载 URL + SHA-256 在 `tooling/tools/manifest.json` 与
+  `experience/docs/TOOLS.md`；不使用未固定版本的 `latest`；
 - 依赖合法性：只使用官方 PyPI/GitHub Release；记录版本与许可证；不提交破解/许可不明二进制；
 - 本地旧工具（IDA/Burp 等）只是本机环境，不入库、不声明许可证；使用者自行确认合法授权。
 
@@ -130,8 +130,8 @@ git status --short
 git log --oneline -5
 
 # 2. 强制检查
-. .\tools\env.ps1
-ctf-python scripts\check_repo.py --strict
+. .\tooling\tools\env.ps1
+ctf-python tooling\scripts\check_repo.py --strict
 
 # 3. 建立 GitHub 仓库（空仓库）后添加远端；仓库名/组织由维护者确认
 git remote add origin https://github.com/<your-org>/<your-repo>.git
@@ -149,6 +149,6 @@ git push -u origin main
 
 ## 8. 合规红线
 
-详见 `docs/COMPLIANCE.md`。核心：只对公开 CTF/自建靶场/明确授权目标进行学习与研究；不进行未授权入侵、
+详见 `experience/docs/COMPLIANCE.md`。核心：只对公开 CTF/自建靶场/明确授权目标进行学习与研究；不进行未授权入侵、
 扫描、渗透；不传播恶意代码、凭据、个人信息、违法工具；遵守中华人民共和国网络安全、数据安全、
 个人信息保护等适用法律法规及 GitHub 规则。任何违反红线的 PR 一律拒绝，必要时移除内容并报告。

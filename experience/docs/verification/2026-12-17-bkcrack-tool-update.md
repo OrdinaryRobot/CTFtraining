@@ -1,5 +1,7 @@
 # 2026-12-17 工具更新：bkcrack 1.8.1 加入 bootstrap / 自检
 
+> 目录迁移说明（2026-12-20 补注）：本报告写于工作区目录重构之前，变更列表与原始输出保留原样；文中 `tools/`、`scripts/`、`data/`、`training/` 对应当前的 `tooling/tools/`、`tooling/scripts/`、`memory/data/`、`memory/training/`，下方命令与复现已按当前布局更新。
+
 ## 变更
 
 - `tools/manifest.json`：新增 `bkcrack 1.8.1`（win64）下载项与 `external_cli_checks.bkcrack`。
@@ -13,7 +15,7 @@
 
 ## 验证
 
-命令：`powershell -NoProfile -ExecutionPolicy Bypass -File .\scripts\verify-tools.ps1`
+命令：`powershell -NoProfile -ExecutionPolicy Bypass -File .\tooling\scripts\verify-tools.ps1`
 
 ```text
 == CTF training workspace tool verification ==
@@ -43,9 +45,9 @@ SUMMARY: passed=10 failed=0
 
 ## 干净环境复现（本题）
 
-1. `git clone` 仓库；`powershell -NoProfile -ExecutionPolicy Bypass -File tools\bootstrap.ps1`（安装 `.venv`、下载校验 jadx/apktool/bkcrack）。
-2. 从官方仓库下载附件 `The-truth-of-Plain_7b3fc647885f3723efd0a67418548f05.tar.gz`（see session record for URL），校验 SHA-256 `b618242d351e90d6c9cdd5ef4de22af0117753c1a699f9bfaec42c988e8ea2ae`，解压到 `data/raw/train/misc/rwctf6-2024-misc-truth-of-plain/extracted/`（`packet.pcap`、`Secret.zip`）。
-3. `. .\tools\env.ps1`；运行 `ctf-python training/sessions/2026/12/20261217-rwctf6-misc-truth-of-plain/scripts/solve.py`。
+1. `git clone` 仓库；`powershell -NoProfile -ExecutionPolicy Bypass -File tooling\tools\bootstrap.ps1`（安装 `tooling\.venv`、下载校验 jadx/apktool/bkcrack）。
+2. 从官方仓库下载附件 `The-truth-of-Plain_7b3fc647885f3723efd0a67418548f05.tar.gz`（see session record for URL），校验 SHA-256 `b618242d351e90d6c9cdd5ef4de22af0117753c1a699f9bfaec42c988e8ea2ae`，解压到 `memory/data/raw/train/misc/rwctf6-2024-misc-truth-of-plain/extracted/`（`packet.pcap`、`Secret.zip`）。
+3. `. .\tooling\tools\env.ps1`；运行 `ctf-python memory/training/sessions/2026/12/20261217-rwctf6-misc-truth-of-plain/scripts/solve.py`。
 4. 预期退出码 0，输出复现的 flag；`flag_sha256=6e2d3649562e4d64c7488c91875e3dd8f0749af61acf970afa7fcb8d6e143a9a`。
 
 > `solve.py` 是**回放脚本**：替换表 M 与 zip 内部 keys 已硬编码；它不重做替换表恢复或 bkcrack 攻击搜索本身。详见脚本 docstring 与 session Addendum。

@@ -31,7 +31,7 @@ ctf-python tooling\scripts\new_session.py --platform picoCTF --category web `
 memory/training/sessions/<YYYY>/<MM>/<session_id>/
 ├── record.md          # 由 tooling/templates/session.md 生成
 ├── tool-log.jsonl     # 每行一次工具调用（JSONL，初始为空）
-├── scripts/.gitkeep
+├── scripts/.gitkeep       # 相对会话目录，即 memory/training/sessions/<YYYY>/<MM>/<session_id>/scripts/
 └── artifacts/.gitkeep
 ```
 
@@ -97,7 +97,7 @@ memory/training/sessions/<YYYY>/<MM>/<session_id>/
 `tooling/templates/tool-log.schema.json` 定义字段；每行示例：
 
 ```json
-{"ts":"2026-12-17T08:00:00Z","step":1,"tool":"python","command":"ctf-python scripts/check.py","purpose":"验证输入格式假设 H1","outcome":"success","exit_code":0,"duration_ms":420,"hypothesis_id":"H1","redacted":true}
+{"ts":"2026-12-17T08:00:00Z","step":1,"tool":"python","command":"ctf-python tooling/scripts/check_repo.py --strict","purpose":"验证输入格式假设 H1","outcome":"success","exit_code":0,"duration_ms":420,"hypothesis_id":"H1","redacted":true}
 ```
 
 输出写入前先脱敏：token/cookie/Authorization/密码用 `<REDACTED>` 替换；不要粘真实私有数据。

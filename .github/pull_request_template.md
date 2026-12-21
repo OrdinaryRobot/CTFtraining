@@ -20,8 +20,8 @@
 ## 作者自检
 
 - [ ] 只改了与本次变更相关的文件；未覆盖/删除他人历史记录
-- [ ] 已运行 `ctf-python scripts\check_repo.py --strict` 且通过
-- [ ] 涉及工具变更时已运行 `scripts\verify-tools.ps1` 并记录了结果
+- [ ] 已运行 `ctf-python tooling\scripts\check_repo.py --strict` 且通过
+- [ ] 涉及工具变更时已运行 `tooling\scripts\verify-tools.ps1` 并记录了结果
 - [ ] 训练记录字段完整（来源、题型、难度、初始思路、工具、失败原因、最终解法、耗时、可复用经验）
 - [ ] `tool-log.jsonl` 为合法 JSONL，已脱敏；无 token、cookie、私钥、个人隐私
 - [ ] 无明文 flag、无未公开赛题答案、无未授权目标数据

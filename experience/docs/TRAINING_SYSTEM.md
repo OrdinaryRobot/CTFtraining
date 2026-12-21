@@ -58,13 +58,13 @@
 **先按数据切分（train / validation / test），再在 split 内按 category 分桶**：
 
 ```text
-data/splits/<split>/<category>/<challenge_id>/
+memory/data/splits/<split>/<category>/<challenge_id>/
 ├── challenge.json       # 元数据（轻量、可公开）
 └── ...                  # 仅允许的轻量文本附注；大附件不在此处
 ```
 
-`data/raw/<split>/<category>/<challenge_id>/` 保存本地附件（忽略，不入库）。
-`data/index/challenges.csv` 是总索引/辅助检索视图；可以按任意列筛选生成 by-category、by-difficulty
+`memory/data/raw/<split>/<category>/<challenge_id>/` 保存本地附件（忽略，不入库）。
+`memory/data/index/challenges.csv` 是总索引/辅助检索视图；可以按任意列筛选生成 by-category、by-difficulty
 等临时视图，但**不维护多份手工副本**以免冲突与不一致。
 
 ### 3.2 三个 split 的职责
@@ -84,7 +84,7 @@ data/splits/<split>/<category>/<challenge_id>/
 - 完全重复题、仅改 flag 的克隆题、同一原题不同平台搬运必须识别为同组；以附件 SHA-256、
   题面标题相似度、核心代码/常量指纹去重；
 - test 集在冻结后记录 `split_locked_at`；任何加入/移出需要变更提案与理由，不能悄悄改标签；
-- 切分后写 `data/index/splits.json`（若需要机器生成）或至少在 `challenges.csv` 中维护 `split` 列；
+- 切分后写 `memory/data/index/splits.json`（若需要机器生成）或至少在 `challenges.csv` 中维护 `split` 列；
 - 训练 Agent 不应看到隐藏测试集答案；评测时使用独立运行环境与新的会话目录。
 
 ### 3.4 分层配额与主题平衡
@@ -97,7 +97,7 @@ data/splits/<split>/<category>/<challenge_id>/
 
 ### 4.1 会话记录
 
-每次训练在 `training/sessions/<YYYY>/<MM>/<session_id>/record.md`，由模板生成。核心分区：
+每次训练在 `memory/training/sessions/<YYYY>/<MM>/<session_id>/record.md`，由模板生成。核心分区：
 
 - 元数据（front matter）：来源、题型、难度、split、时间盒、状态等；
 - 初始分析：题面摘要、约束、初始思路、假设；
@@ -110,7 +110,7 @@ data/splits/<split>/<category>/<challenge_id>/
 
 ### 4.2 工具调用日志
 
-`tool-log.jsonl` 每行一个对象。字段定义见 `training/templates/tool-log.schema.json`，关键字段：
+`tool-log.jsonl` 每行一个对象。字段定义见 `tooling/templates/tool-log.schema.json`，关键字段：
 
 | 字段 | 说明 |
 |---|---|
@@ -160,7 +160,7 @@ data/splits/<split>/<category>/<challenge_id>/
 
 ### 5.2 复盘流程（建议结束 24 小时内）
 
-1. 在 `training/failures/<category>/FAIL-YYYYMMDD-<slug>.md` 用模板记录；
+1. 在 `experience/training/failures/<category>/FAIL-YYYYMMDD-<slug>.md` 用模板记录；
 2. 用 **5 Whys** 追问到可操作根因（不要停在“我不会”）；
 3. 写**反事实**：如果重来，最早在哪个决策点改什么、需要什么最小证据；
 4. 给出**一条最小改进行动**（下次训练前可执行），如“先写 3 个假设再调用工具”；
@@ -222,8 +222,8 @@ data/splits/<split>/<category>/<challenge_id>/
 ### 7.2 数据合并与冲突避免
 
 1. 每个会话目录独立、ID 唯一，天然少冲突；每个 PR 只改自己新增的文件；
-2. `training/sessions`、`training/experiences`、`training/techniques` 归档文件创建后**只追加不改写**；
-3. 共享聚合文件（`data/index/challenges.csv`、`CHANGELOG.md`）由维护者合并；贡献者只追加行/条目，
+2. `memory/training/sessions`、`experience/training/experiences`、`experience/training/techniques` 归档文件创建后**只追加不改写**；
+3. 共享聚合文件（`memory/data/index/challenges.csv`、`CHANGELOG.md`）由维护者合并；贡献者只追加行/条目，
    不重排、不删除别人的行；
 4. 分支先 rebase 最新 `main`；冲突保留双方内容并人工确认语义；同一 ID 冲突→改用新 ID；
 5. 合并门禁：CI（`check_repo.py --strict`）+ 至少 1 名 reviewer；涉及 test 集、指标、模板、依赖锁定时
@@ -251,4 +251,4 @@ confidence: low|medium|high
 - **每周回顾**：看失败分类、指标趋势、技巧复用和重复劳动，选 1–2 个改进实验；
 - **每月评测**：更新 test 报告、刷新经验库、清理过期技巧（标 `deprecated`，不要静默删除）；
 - **模板/schema**：`schema_version` 递增，写变更记录与迁移说明；旧记录保持可读，不批量重写历史；
-- **模板位置**：`training/templates/`；数据规范：`data/README.md`；指标记录：`training/evaluations/`。
+- **模板位置**：`tooling/templates/`；数据规范：`memory/data/README.md`；指标记录：`memory/training/evaluations/`。

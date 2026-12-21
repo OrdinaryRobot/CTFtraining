@@ -1,6 +1,6 @@
 # 方法/技巧库
 
-按 `<category>/<slug>.md` 归档，从 `training/templates/technique.md` 创建。
+按 `<category>/<slug>.md` 归档，从 `tooling/templates/technique.md` 创建。
 
 - 每条技巧应稳定、具体、可验证：包含适用信号、前提、步骤、失败表现、失效条件；
 - `status`：`draft`（草稿）→ `verified`（至少一次成功复现并经评审）→ `deprecated`（已失效/被替代）；

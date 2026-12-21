@@ -52,8 +52,8 @@ flag_sha256: "6e2d3649562e4d64c7488c91875e3dd8f0749af61acf970afa7fcb8d6e143a9a"
 verification: "本地复现：key 明文 CRC32=0x89164568 与 ZIP 条目一致；解密后 Document/flag 经 zipfile CRC 校验通过，格式为 rwctf{64hex}；scripts/solve.py 端到端重跑成功。原平台已归档，未做在线提交。"
 verifier: "self-check + independent re-run by verify-replay (separate agent context, 2026-12-17; replay-only scope)"
 verified_at: "2026-12-17T20:49:00+08:00"
-exploit_script: "training/sessions/2026/12/20261217-rwctf6-misc-truth-of-plain/scripts/solve.py"
-reproduction_cmd: "ctf-python training/sessions/2026/12/20261217-rwctf6-misc-truth-of-plain/scripts/solve.py"
+exploit_script: "memory/training/sessions/2026/12/20261217-rwctf6-misc-truth-of-plain/scripts/solve.py"
+reproduction_cmd: "ctf-python memory/training/sessions/2026/12/20261217-rwctf6-misc-truth-of-plain/scripts/solve.py"
 experience_ids: ["EXP-20261217-known-plaintext-crc-gate"]
 technique_ids: ["misc/lightsocks-http-known-plaintext"]
 failure_ids: ["FAIL-20261217-unverified-plaintext-mapping"]
@@ -68,7 +68,7 @@ reviewed_by: "verify-replay (independent re-run; replay-only scope, 2026-12-17)"
 ## 1. 题面与输入（脱敏摘要）
 
 - 题面/目标：官方公开练习题《The truth of Plain》；附件含 `packet.pcap` 与加密的 `Secret.zip`，目标是还原 Flag。
-- 附件/服务：官方仓库附件 tarball（已放入本地 `data/raw/.../truth-of-plain.tar.gz`，不入 Git）；无在线靶场服务依赖。
+- 附件/服务：官方仓库附件 tarball（已放入本地 `memory/data/raw/.../truth-of-plain.tar.gz`，不入 Git）；无在线靶场服务依赖。
 - 关键约束：只做离线分析；不读取官方仓库之外的 writeup；不把明文 Flag 写入仓库。
 - 来源与授权说明：Real World CTF 6th 官方公开仓库 `chaitin/Real-World-CTF-6th-Challenges`，用于公开 CTF 训练。官方 readme 标签：Misc、Crypto、Baby；score 87，solve_count 63。
 
@@ -113,14 +113,14 @@ reviewed_by: "verify-replay (independent re-run; replay-only scope, 2026-12-17)"
   3. 解出 `/key` 的 HTTP 响应，正文 2008 字节；CRC32 与 `Secret.zip` 的 `key` 条目 CRC32(0x89164568) 一致。
   4. 用 `zipfile`/zlib 将 `key` 明文重新压为 raw deflate（level 6 与 9 同结果，长度 1032B，与条目剩余压缩长度相符），`bkcrack` 对 `key` 条目做 ZipCrypto 已知明文攻击，得 keys `368b7c25 d8b6163f d5c85e0b`。
   5. `bkcrack -C Secret.zip -k ... -D Secret_decrypted.zip` 解出外层；得到 `key` 和 `Document.zip`。`Document.zip` 内 `Document/flag` 仍用提示中的 32 位密码加密，用 `zipfile.read(..., pwd=password)` 解出并验证。
-- 关键脚本/路径：`scripts/solve.py`；原始中间产物在 `data/raw/.../extracted/`（已 gitignore）。
+- 关键脚本/路径：`scripts/solve.py`；原始中间产物在 `memory/data/raw/.../extracted/`（已 gitignore）。
 - 如果未解：不适用（已解）。
 
 ## 6. 验证与复现
 
 - `flag_sha256`：`6e2d3649562e4d64c7488c91875e3dd8f0749af61acf970afa7fcb8d6e143a9a`（Flag 去尾换行后的 UTF-8 SHA-256）。
 - 验证方式与结果（脱敏）：`/key` 明文 CRC32 与加密条目的 CRC 一致；`Document/flag` 解压时 zipfile 校验 CRC 通过；格式匹配 `rwctf{64hex}`；`scripts/solve.py` 端到端复现成功。官方原平台未在线提交（赛题归档练习）。
-- 独立复现命令：`ctf-python training/sessions/2026/12/20261217-rwctf6-misc-truth-of-plain/scripts/solve.py`
+- 独立复现命令：`ctf-python memory/training/sessions/2026/12/20261217-rwctf6-misc-truth-of-plain/scripts/solve.py`
 - 复现结果：`reproduced`
 - 验证人/评审人：self-check；独立复核待补。
 
@@ -139,7 +139,7 @@ reviewed_by: "verify-replay (independent re-run; replay-only scope, 2026-12-17)"
 |---|---|---|
 | `scripts/solve.py` | 从官方附件到 flag 的端到端复现脚本 | 是（不写明文 flag） |
 | `artifacts/` | 未提交原始解密输出（保持最小） | 是 |
-| `data/raw/.../extracted/` | 本地分析中间产物（gitignore） | 仅本地 |
+| `memory/data/raw/.../extracted/` | 本地分析中间产物（gitignore） | 仅本地 |
 
 ## 9. 评审记录
 
@@ -155,10 +155,15 @@ reviewed_by: "verify-replay (independent re-run; replay-only scope, 2026-12-17)"
 
 - **Difficulty 校准说明**：官方仓库 readme 的原始难度标签是 `Baby`（`difficulty_prior`）；本记录的 `difficulty: D2` 是内部自评暂定值（依据：需跨流量重组→替换表恢复→CRC 验证→ZipCrypto 攻击多步），**不是官方 D2，也未经同分布题集校准**。当前只有这 1 道题，不能据此计算方向难度或做模型排名；后续用同方向 2–3 题及实际耗时分布再校准。评审结论：自评/待校准，非官方判定。
 - **solve.py 是回放脚本**：脚本已加 `REPLAY_SCRIPT = True` 与 docstring 声明；它硬编码分析阶段恢复的 Lightsocks S-box `M` 与 ZipCrypto 内部 keys，重跑的是 pcap 重组、`/key` 解码、bkcrack 解密与最终 flag 提取，**不重做 S-box 恢复与 bkcrack 已知明文搜索本身**，不是通用求解器。它可证明端到端数据链/解密可复现，不能单独证明从零攻击可重现。
-- **bkcrack 纳入工具链**：`tools/manifest.json`、`tools/bootstrap.ps1`、`scripts/verify-tools.ps1`、`tools/env.ps1`、`tools/README.md`、`docs/TOOLS.md`、`README.md` 已更新；bkcrack 1.8.1 的 URL/SHA-256 固定，bootstrap 从缓存 zip 重新解压测试通过，`verify-tools.ps1` 现在 **passed=10, failed=0**。验证记录见 `docs/verification/2026-12-17-bkcrack-tool-update.md`。
-- **干净环境复现步骤**（详见 docs/verification/2026-12-17-bkcrack-tool-update.md 与 solve.py docstring）：
-  1. `powershell -NoProfile -ExecutionPolicy Bypass -File tools\bootstrap.ps1`（重建 `.venv`、下载校验 jadx/apktool/bkcrack）；
-  2. 从官方仓库手动下载附件到 `data/raw/train/misc/rwctf6-2024-misc-truth-of-plain/truth-of-plain.tar.gz`，校验 SHA-256 `b618242d351e90d6c9cdd5ef4de22af0117753c1a699f9bfaec42c988e8ea2ae`，解压到同目录 `extracted/`，确认 `packet.pcap` 与 `Secret.zip` 存在（附件 gitignore，不在仓库）；
-  3. `. .\tools\env.ps1`；运行 `ctf-python training/sessions/2026/12/20261217-rwctf6-misc-truth-of-plain/scripts/solve.py`，退出码应为 0，stdout 输出 flag，`flag_sha256` 应为 `6e2d3649562e4d64c7488c91875e3dd8f0749af61acf970afa7fcb8d6e143a9a`。
-- **独立复验**：独立验证员 `verify-replay`（独立 subagent 上下文）未读取本记录、tool-log、experiences/techniques/failures、data/index，仅读取 solve.py、工具文档与 raw 附件；运行 `.venv\Scripts\python.exe -X utf8 ...\scripts\solve.py`，退出码 0；独立从 stdout 计算 `flag_sha256` 与记录一致；未改仓库文件。复验结论 **PASS（回放验证）**；范围限制同上：未独立重做 S-box/keys 恢复。scapy 只有 `No libpcap provider available` 环境警告。独立复验仅证明该固定附件上的回放路径可复现，**不等于**模型独立求解能力或比赛水平。
+- **bkcrack 纳入工具链**：`tooling/tools/manifest.json`、`tooling/tools/bootstrap.ps1`、`tooling/scripts/verify-tools.ps1`、`tooling/tools/env.ps1`、`tooling/tools/README.md`、`experience/docs/TOOLS.md`、`README.md` 已更新；bkcrack 1.8.1 的 URL/SHA-256 固定，bootstrap 从缓存 zip 重新解压测试通过，`verify-tools.ps1` 现在 **passed=10, failed=0**。验证记录见 `experience/docs/verification/2026-12-17-bkcrack-tool-update.md`。
+- **干净环境复现步骤**（详见 experience/docs/verification/2026-12-17-bkcrack-tool-update.md 与 solve.py docstring）：
+  1. `powershell -NoProfile -ExecutionPolicy Bypass -File tooling\tools\bootstrap.ps1`（重建 `tooling\.venv`、下载校验 jadx/apktool/bkcrack）；
+  2. 从官方仓库手动下载附件到 `memory/data/raw/train/misc/rwctf6-2024-misc-truth-of-plain/truth-of-plain.tar.gz`，校验 SHA-256 `b618242d351e90d6c9cdd5ef4de22af0117753c1a699f9bfaec42c988e8ea2ae`，解压到同目录 `extracted/`，确认 `packet.pcap` 与 `Secret.zip` 存在（附件 gitignore，不在仓库）；
+  3. `. .\tooling\tools\env.ps1`；运行 `ctf-python memory\training\sessions\2026\12\20261217-rwctf6-misc-truth-of-plain\scripts\solve.py`，退出码应为 0，stdout 输出 flag，`flag_sha256` 应为 `6e2d3649562e4d64c7488c91875e3dd8f0749af61acf970afa7fcb8d6e143a9a`。
+- **独立复验**：独立验证员 `verify-replay`（独立 subagent 上下文）未读取本记录、tool-log、experiences/techniques/failures、memory/data/index，仅读取 solve.py、工具文档与 raw 附件；运行 `.venv\Scripts\python.exe -X utf8 ...\scripts\solve.py`，退出码 0；独立从 stdout 计算 `flag_sha256` 与记录一致；未改仓库文件。复验结论 **PASS（回放验证）**；范围限制同上：未独立重做 S-box/keys 恢复。scapy 只有 `No libpcap provider available` 环境警告。独立复验仅证明该固定附件上的回放路径可复现，**不等于**模型独立求解能力或比赛水平。
 - **下一步（未执行/不计入当前成绩）**：换方向优先补 AI安全、Web、逆向、PWN，每方向计划 2–3 道同分布题；在相同题集上用 deepseek-flash 与另一模型做配对测试，记录首个有效 flag 时间、耗时、成本、唯一贡献、失败原因。官方比赛网站/数据到达后再做五方向映射与正式评测集；当前 1 道题不用于模型排名或水平结论。
+
+### 2026-12-20 路径迁移更正（不改结论）
+
+- 工作区目录已由早期扁平布局（`training/`、`data/`、`tools/`、`scripts/`、`docs/`）迁移为 `memory/`、`tooling/`、`experience/` 布局；本记录正文与 front matter 中残留的旧路径已更正为当前路径（`exploit_script` / `reproduction_cmd`、复现步骤、证据路径），未改动任何结论、耗时或验证数据。
+- 更正后的复现命令：`ctf-python memory/training/sessions/2026/12/20261217-rwctf6-misc-truth-of-plain/scripts/solve.py`（与 `scripts/solve.py` docstring 第 4 步一致）。

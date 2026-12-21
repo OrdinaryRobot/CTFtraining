@@ -44,8 +44,8 @@ Lightsocks 对每个明文字节做固定 256 字节替换；用 SOCKS5 握手�
 4. 解 `/key` 响应，先与 `Secret.zip` 的 `key` 条目 CRC32（`0x89164568`）核对；重压明文（raw deflate，level 6/9，1032B），再用 bkcrack 已知明文攻击。
 
 ```text
-# 本会话的端到端复现（需本地 data/raw 官方附件与 tools/local/bkcrack）
-ctf-python training/sessions/2026/12/20261217-rwctf6-misc-truth-of-plain/scripts/solve.py
+# 本会话的端到端复现（需本地 memory/data/raw 官方附件与 tooling/tools/local/bkcrack）
+ctf-python memory/training/sessions/2026/12/20261217-rwctf6-misc-truth-of-plain/scripts/solve.py
 # 核心 bkcrack 步骤
 bkcrack -c key_encrypted.bin -p key_deflate_fixed_l6.bin
 bkcrack -C Secret.zip -k <X> <Y> <Z> -D Secret_decrypted.zip
@@ -71,4 +71,4 @@ bkcrack -C Secret.zip -k <X> <Y> <Z> -D Secret_decrypted.zip
 
 - 相关经验：`EXP-20261217-known-plaintext-crc-gate`
 - 相关失败：`FAIL-20261217-unverified-plaintext-mapping`
-- 变更：2026-12-17 初稿（lead）
+- 变更：2026-12-17 初稿（lead）；2026-12-20 修正目录迁移后的旧路径（内容未变）

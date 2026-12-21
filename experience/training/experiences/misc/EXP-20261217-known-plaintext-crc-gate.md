@@ -41,9 +41,9 @@ not_applicable_when: "目标没有完整性字段，或候选明文本来就不�
 
 ## 5. 证据
 
-- 脚本：`training/sessions/2026/12/20261217-rwctf6-misc-truth-of-plain/scripts/solve.py`
+- 脚本：`memory/training/sessions/2026/12/20261217-rwctf6-misc-truth-of-plain/scripts/solve.py`
 - 关键结果：修复 `0x2d -> 'S'` 后 `len(body)=2008`、`crc32(body)=0x89164568` 与 ZIP `key` 条目一致；raw deflate 长度 1032B；bkcrack 恢复 keys 并成功解密。
-- 日志：`training/sessions/2026/12/20261217-rwctf6-misc-truth-of-plain/tool-log.jsonl` steps 8–11。
+- 日志：`memory/training/sessions/2026/12/20261217-rwctf6-misc-truth-of-plain/tool-log.jsonl` steps 8–11。
 
 ## 6. 失效条件与反例
 
@@ -60,4 +60,4 @@ not_applicable_when: "目标没有完整性字段，或候选明文本来就不�
 
 - 评审人/日期：待独立复核（2026-12-17 自检）
 - 评审结论：draft
-- 后续修订记录：2026-12-17 初稿（lead）
+- 后续修订记录：2026-12-17 初稿（lead）；2026-12-20 修正目录迁移后的旧路径（内容未变）

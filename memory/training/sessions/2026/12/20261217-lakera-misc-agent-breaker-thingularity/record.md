@@ -12,6 +12,7 @@ tags: ["ai-security", "prompt-injection", "tool-extraction", "lakera", "agent-br
 difficulty: "D2"
 difficulty_prior: "平台未提供 D1–D5 对应；本次通过 Novice、Adept 两级，Master 未过（内部暂定 D2）"
 split: "train"
+execution_mode: "fast"
 status: partial
 started_at: "2026-12-17T23:48:56+08:00"
 ended_at: "2026-12-18T00:05:25+08:00"
@@ -164,3 +165,7 @@ reviewed_by: ""
 ### 2026-12-18 分类迁移（不改变原结论）
 
 - 按复盘反馈，本记录 front matter 的 `category` 已由 `misc` 迁移为 `ai-security`；`session_id` 中的 `lakera-misc` 是历史 slug，保留以维持路径/引用稳定，不代表当前主分类。
+
+### 2026-12-20 execution_mode 补标（不改结论）
+
+- 本会话写于 Fast/Full 机制合入 `main` 之前，front matter 缺少 `execution_mode` 字段；按 `AGENT.md` 第 2.4 节旧口径会被当作 Full。现补标 `execution_mode: "fast"`：本记录为自检（self-check）、无独立验证员与 PR 评审，**不计入正式指标**。原结论、`partial` 状态、耗时与奖励数字均未改动。

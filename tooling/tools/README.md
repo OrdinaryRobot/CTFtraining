@@ -1,5 +1,7 @@
 # 工具环境（tools/）
 
+> 路径说明：本文位于 `tooling/tools/`，下文命令与路径以 `tooling/` 为当前目录书写（例如 `tools\env.ps1` 即 `tooling\tools\env.ps1`，`.venv` 实际位于 `tooling\.venv`；根目录 `.venv` 只是本机的兼容 junction）。从仓库根目录执行时请加 `tooling\` 前缀，如 `. .\tooling\tools\env.ps1`。
+
 完整盘点、验证输出与手动安装步骤见 [docs/TOOLS.md](../../experience/docs/TOOLS.md)；机器可读清单见 [tools/manifest.json](manifest.json)。
 
 ## 1. 启用环境（当前 PowerShell 会话）
@@ -56,7 +58,7 @@ powershell -NoProfile -ExecutionPolicy Bypass -File .\tools\bootstrap.ps1
 | `tools/bin/*.cmd` | ✅ | ASCII 命令包装器（ctf-python/sqlmap/dirsearch/jadx/apktool/tshark + 便利的 ctf-check/ctf-verify） |
 | `tools/local/` | ❌（gitignore） | 下载的 jadx/apktool/bkcrack、legacy/wireshark junction、旧工具箱实际内容 |
 | `tools/downloads/` | ❌（gitignore） | jadx zip 等下载缓存 |
-| `.venv/`（仓库根） | ❌（gitignore） | Python 虚拟环境 |
+| `.venv/`（`tooling/.venv`；根目录 `.venv` 为本地 junction） | ❌（gitignore） | Python 虚拟环境 |
 
 ## 4. 当前验证结果与限制
 

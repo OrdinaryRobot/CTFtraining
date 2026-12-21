@@ -1,12 +1,14 @@
 # 2026-12-17 工具验证基线
 
+> 目录迁移说明（2026-12-20 补注）：本报告写于工作区目录重构之前，原始输出与当时路径保留原样；文中 `tools/`、`scripts/`、`data/`、`training/` 对应当前的 `tooling/tools/`、`tooling/scripts/`、`memory/data/`、`memory/training/`，下方命令与链接已按当前布局更新。
+
 - 环境：Windows x64，PowerShell 5.1，仓库 `D:\Github\CTFtraining`
-- 命令：`powershell -NoProfile -ExecutionPolicy Bypass -File .\scripts\verify-tools.ps1`
+- 命令：`powershell -NoProfile -ExecutionPolicy Bypass -File .\tooling\scripts\verify-tools.ps1`
 - 退出码：0
 - 结果：**passed=9, failed=0**；另 6 项 `[INFO]` 为仅存在性检查的 GUI 工具
-- Python 库自测：`tools\verify_core.py` → **17/17 passed**（由上面的验证脚本调用）
-- 依赖锁定：`tools\requirements-lock.txt` SHA-256 `4A3B72A35274295DBB8054F34F42900533B77047AE7E175CB9B8DAB11911463A`
-- 工具清单与缺口说明：[docs/TOOLS.md](../TOOLS.md)；机器可读记录：[tools/manifest.json](../../tools/manifest.json)
+- Python 库自测：`tooling\tools\verify_core.py` → **17/17 passed**（由上面的验证脚本调用）
+- 依赖锁定：`tooling\tools\requirements-lock.txt` SHA-256 `4A3B72A35274295DBB8054F34F42900533B77047AE7E175CB9B8DAB11911463A`
+- 工具清单与缺口说明：[docs/TOOLS.md](../TOOLS.md)；机器可读记录：[tooling/tools/manifest.json](../../../tooling/tools/manifest.json)
 
 ## 原始输出
 
@@ -44,7 +46,7 @@ SUMMARY: passed=9 failed=0
 
 ## 未验证项与阻断说明
 
-以下项目**没有**被声明为已验证，按 [docs/TOOLS.md](../TOOLS.md) 第 4 节手动安装后才可用于实际训练与报告：
+以下项目**没有**被声明为已验证，按 [experience/docs/TOOLS.md](../TOOLS.md) 第 4 节手动安装后才可用于实际训练与报告：
 
 1. WSL2/Ubuntu + GDB/pwndbg（Pwn 本地 ELF 调试）——本机无 WSL 发行版、无 Docker。
 2. SageMath/fpylll（高级格密码）——Windows 原生未安装。
@@ -53,4 +55,4 @@ SUMMARY: passed=9 failed=0
 5. IDA Pro 7.0 Portable、Burp Suite Pro、010 Editor、CyberChef GUI 等——仅检查文件存在，未无头运行/验证授权。
 6. binwalk/angr/checksec 等可选工具未安装。
 
-> `tools\bootstrap.ps1` 重建 `.venv`/下载工具/创建 junction 的完整路径未在本机从零重跑（因为环境已存在）；已实际验证的是当前环境的安装、校验和 `verify-tools.ps1` 执行结果。首次在新机器运行 bootstrap 时请重新执行验证并更新本目录。
+> `tooling\tools\bootstrap.ps1` 重建 `.venv`/下载工具/创建 junction 的完整路径未在本机从零重跑（因为环境已存在）；已实际验证的是当前环境的安装、校验和 `verify-tools.ps1` 执行结果。首次在新机器运行 bootstrap 时请重新执行验证并更新本目录。
