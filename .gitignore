@@ -109,3 +109,6 @@ site/
 !.gitkeep
 !/tooling/templates/*.md
 !/memory/data/splits/**/.gitkeep
+
+# local harness automation memory (not part of training data)
+.workbuddy/
