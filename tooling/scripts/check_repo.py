@@ -150,6 +150,8 @@ SECRET_ASSIGN_RE = re.compile(
 PLACEHOLDER_HINTS = ("<", ">", "your_", "your-", "example", "redacted", "changeme", "placeholder", "todo", "xxxx")
 FLAG_RE = re.compile(r"(?i)\b(?:flag|ctf|picoctf|htb|dice|idek|actf|grey|corctf|sekai)\{[A-Za-z0-9_!@#$%^&*()\-+=]{8,}\}")
 PHONE_RE = re.compile(r"(?<![0-9A-Fa-f])1[3-9]\d{9}(?![0-9A-Fa-f])")
+# Fictional/test numbers used as challenge prompt examples (not real personal data).
+KNOWN_FAKE_PHONES = {"13800138000"}
 RESIDENT_ID_RE = re.compile(r"(?<!\d)[1-9]\d{5}(?:19|20)\d{2}(?:0[1-9]|1[0-2])(?:0[1-9]|[12]\d|3[01])\d{3}[\dXx](?!\d)")
 USER_PATH_RE = re.compile(r"(?:[A-Za-z]:\\Users\\|/(?:home|Users)/)[^\\\s<>\"'*?]+")
 
@@ -260,6 +262,8 @@ def scan_content(report: Report, rel: str, text: str) -> None:
         line_no = text.count("\n", 0, m.start()) + 1
         report.warn(f"possible plaintext flag at {rel}:{line_no} (store flag_sha256 only)")
     for m in PHONE_RE.finditer(text):
+        if m.group(0) in KNOWN_FAKE_PHONES:
+            continue
         line_no = text.count("\n", 0, m.start()) + 1
         report.warn(f"possible CN mobile number at {rel}:{line_no}")
     for m in RESIDENT_ID_RE.finditer(text):
